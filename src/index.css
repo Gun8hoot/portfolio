@@ -407,6 +407,25 @@ a
 .project_state--done { color: var(--terminal-green-bold); }
 .project_state--wip  { color: var(--terminal-yellow-bold); }
 
+/* project row: name on the left, state centered in the row, open/closed-source tag on the right */
+.portfolio .project .link
+{
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: baseline;
+}
+
+.portfolio .project .project_state
+{
+	justify-self: center;
+	text-align: center;
+}
+
+.portfolio .project .link_url
+{
+	justify-self: end;
+}
+
 /* one line below the project row: languages/tools on the left,
    project categories (offensive security, graphical project, …) right-aligned,
    under the open/closed-source tag */
@@ -483,6 +502,14 @@ button.link
 {
 	color: var(--muted);
 	overflow-wrap: anywhere;
+}
+
+/* open/closed-source tag: pushed to the right edge of the row, above the categories line */
+.portfolio .project .link_url,
+.portfolio .hackathons .link_url
+{
+	margin-left: auto;
+	text-align: right;
 }
 
 /* hovered or focused row looks like a selected line in a terminal */
@@ -970,6 +997,27 @@ button.link
 	.project_state
 	{
 		min-width: 0;
+	}
+
+	/* back to a wrapping row: name, state and status flow inline */
+	.portfolio .project .link
+	{
+		display: flex;
+	}
+
+	.portfolio .project .project_state,
+	.portfolio .project .link_url
+	{
+		justify-self: auto;
+		text-align: left;
+	}
+
+	/* the status wraps with the rest of the row: left-aligned like the categories below */
+	.portfolio .project .link_url,
+	.portfolio .hackathons .link_url
+	{
+		margin-left: 0;
+		text-align: left;
 	}
 
 	/* the categories wrap under the tools line: align them left like the rest */

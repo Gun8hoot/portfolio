@@ -75,6 +75,9 @@ const STEPS: Step[] = [
 	},
 ];
 
+// Same tour without the step about the intro switch (the switch isn't shown when the intro is disabled).
+const STEPS_NO_INTRO = STEPS.filter((s) => s.target !== ".anim_toggle");
+
 const UI: Record<
 	Lang,
 	{
@@ -115,7 +118,16 @@ const UI: Record<
 
 type Phase = "hidden" | "ask" | "tour";
 
-export function Tutorial({ lang, delay = SHOW_DELAY }: { lang: Lang; delay?: number }) {
+export function Tutorial({
+	lang,
+	delay = SHOW_DELAY,
+	introSwitch = true,
+}: {
+	lang: Lang;
+	delay?: number;
+	introSwitch?: boolean; // false: the intro switch doesn't exist, so the tour doesn't mention it
+}) {
+	const steps = introSwitch ? STEPS : STEPS_NO_INTRO;
 	// Decided once, when the component first renders (it only mounts after the boot).
 	const [eligible] = useState(() => !alreadySeen());
 	const [showAfter] = useState(delay); // read once: the delay depends on how the page appeared
@@ -144,7 +156,7 @@ export function Tutorial({ lang, delay = SHOW_DELAY }: { lang: Lang; delay?: num
 	// Also runs when the language changes, since the words on the page are re-rendered.
 	useEffect(() => {
 		if (phase !== "tour") return;
-		const step = STEPS[index];
+		const step = steps[index];
 		const margin = step.margin ?? MARGIN;
 		const boxBottom = boxRef.current?.getBoundingClientRect().bottom ?? 0;
 		const found = [...document.querySelectorAll<HTMLElement>(step.target)];
@@ -185,7 +197,7 @@ export function Tutorial({ lang, delay = SHOW_DELAY }: { lang: Lang; delay?: num
 			const el = targetRef.current;
 			if (!box || !el) return;
 			const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-			const pad = (STEPS[index].margin ?? MARGIN) / 2;
+			const pad = (steps[index].margin ?? MARGIN) / 2;
 			const t = el.getBoundingClientRect();
 			const w = box.offsetWidth;
 			const h = box.offsetHeight;
@@ -211,8 +223,8 @@ export function Tutorial({ lang, delay = SHOW_DELAY }: { lang: Lang; delay?: num
 	if (phase === "hidden") return null;
 
 	const close = () => setPhase("hidden");
-	const step = STEPS[index];
-	const last = index === STEPS.length - 1;
+	const step = steps[index];
+	const last = index === steps.length - 1;
 
 	return (
 		<aside
@@ -253,7 +265,7 @@ export function Tutorial({ lang, delay = SHOW_DELAY }: { lang: Lang; delay?: num
 						<p className="tutorial_text">{step.text[lang]}</p>
 						<div className="tutorial_actions">
 							<span className="tutorial_count">
-								{index + 1}/{STEPS.length}
+								{index + 1}/{steps.length}
 							</span>
 							<button
 								type="button"

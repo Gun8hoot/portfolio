@@ -34,10 +34,18 @@ const fontsReady: Promise<unknown> = Promise.race([
 	new Promise((resolve) => setTimeout(resolve, 2000)),
 ]);
 
+// BUN_PUBLIC_DISABLE_BOOT=true removes the whole intro (power-on screen, boot, page entrance)
+// along with the intro switch and its mention in the tutorial. It must be read as the literal
+// `process.env.BUN_PUBLIC_DISABLE_BOOT` so Bun can inline it.
+const BOOT_DISABLED = ["1", "true", "yes", "on"].includes(
+	(process.env.BUN_PUBLIC_DISABLE_BOOT ?? "").trim().toLowerCase(),
+);
+
 type Stage = "off" | "booting" | "on";
 
 function App() {
-	const [anim, setAnim] = useAnimations();
+	const [animSetting, setAnim] = useAnimations();
+	const anim = animSetting && !BOOT_DISABLED;
 	// Animations off: no power-on screen, no boot, straight to the page.
 	const [stage, setStage] = useState<Stage>(() => (anim ? "off" : "on"));
 	const [lang, setLang] = useLang();
@@ -58,13 +66,13 @@ function App() {
 			{stage === "on" && <Portfolio lang={lang} animated={anim} />}
 			{/* first visit only: offers a tour once the boot is over */}
 			{/* with the intro animation, the box waits for the lines to finish falling */}
-			{stage === "on" && <Tutorial lang={lang} delay={anim ? 2800 : 800} />}
+			{stage === "on" && <Tutorial lang={lang} delay={anim ? 2800 : 800} introSwitch={!BOOT_DISABLED} />}
 
 			{/* shown everywhere except on the kernel log screen */}
 			{stage !== "booting" && (
 				<>
 					<LangToggle lang={lang} onChange={setLang} />
-					<AnimToggle lang={lang} on={anim} onChange={changeAnim} />
+					{!BOOT_DISABLED && <AnimToggle lang={lang} on={anim} onChange={changeAnim} />}
 				</>
 			)}
 		</>

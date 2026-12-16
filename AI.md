@@ -33,6 +33,8 @@ A personal portfolio for Nathan "Gun8hoot" Clavel, a cybersecurity-focused stude
 - An "intro ON/OFF" switch (top-left, `AnimToggle.tsx`) skips all of this; the choice is
   remembered in `localStorage`, and `prefers-reduced-motion` is respected by default.
 - Font preload is capped at 2 s (`frontend.tsx`) so a slow network never blocks the page.
+- `BUN_PUBLIC_DISABLE_BOOT=true` (see `.env.template`) removes the whole intro for good: no power-on
+  screen, boot or entrance animation, no intro switch, and no mention of it in the tutorial.
 
 ### Page sections (`Portfolio.tsx`)
 1. **whoami** — name, a short personal story (computers from a young age, discovering

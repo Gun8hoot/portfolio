@@ -52,7 +52,7 @@ const UI = {
 		titles: { description: "whoami", skills: "skills", projects: "projects", hackathons: "hackathons", links: "links", contact: "contact" },
 		intro: `Hi, I'm Nathan "Gun8hoot" Clavel, a student at 42 Le Havre (France), aspiring to build a career in cybersecurity.`,
 		story: [
-			"I have been using computers since I was very young, but cybersecurity only really caught my attention when I came across videos and articles about the work of Bellingcat, an investigative journalism collective. The way they use OSINT in their research impressed me so much that I started digging into OSINT myself.",
+			"I have been using computers since I was very young, but cybersecurity only really caught my attention when I came across videos and articles about the work of Bellingcat. The way they use OSINT in their research impressed me so much that I started digging into it myself.",
 			"From there I moved on to pentesting, then to low-level development and reverse engineering, and I have been falling deeper down the computer science rabbit hole ever since.",
 		],
 		searching: "I'm currently looking for an internship or apprenticeship in network/system administration, SOC analysis or DevOps/DevSecOps, between Paris and Le Havre.",
@@ -78,10 +78,10 @@ const UI = {
 	},
 	fr: {
 		titles: { description: "whoami", skills: "compétences", projects: "projets", hackathons: "hackathons", links: "liens", contact: "contact" },
-		intro: `Bonjour, je suis Nathan « Gun8hoot » Clavel, étudiant à 42 Le Havre (France), avec pour ambition de faire carrière dans le domaine de la cybersécurité.`,
+		intro: `Bonjour, je suis Nathan « Gun8hoot » Clavel, étudiant à 42 Le Havre (France), avec pour ambition de faire carrière dans la cybersécurité.`,
 		story: [
-			"J'utilise des ordinateurs depuis tout petit, mais la cybersécurité ne m'a vraiment marqué qu'en tombant sur des vidéos et des articles sur le travail de Bellingcat, un collectif de journalisme d'investigation. La façon dont ils utilisent l'OSINT dans leurs recherches m'a tellement impressionné que je me suis mis à faire moi-même de nombreuses recherches sur l'OSINT.",
-			"Je suis ensuite passé au pentest, puis au développement bas niveau et à la rétro-ingénierie, et je m'enfonce depuis toujours plus profondément dans l'informatique.",
+			"J'utilise des ordinateurs depuis tout petit, mais je ne me suis vraiment intéressé à la cybersécurité qu'en tombant sur des vidéos et des articles relatant le travail de Bellingcat. La façon dont ils utilisent l'OSINT dans leurs recherches m'a tellement impressionné que je me suis mis à creuser le sujet par moi-même.",
+			"Je suis ensuite passé au pentest, puis au développement bas niveau et à la rétro-ingénierie, et depuis, je m'enfonce toujours plus profondément dans l'informatique.",
 		],
 		searching: "Je suis actuellement à la recherche d'un stage ou d'une alternance en administration réseau/système, en analyse SOC ou en DevOps/DevSecOps, entre Paris et Le Havre.", // TO CREATE REDIRECTION
 		ssh: "Une version « terminal » de ce portfolio est disponible. Pour y accéder, connectez-vous à l'aide de : ssh portfolio@nathan.clavel.sh",
@@ -149,7 +149,6 @@ const PROJECTS: Project[] = [
 		stack: ["Docker", "Linux", "Proxmox"],
 		categories: [
 			{ en: "System administration", fr: "Administration système" },
-			{ en: "Defensive security", fr: "Sécurité défensive" },
 			{ en: "Virtualization", fr: "Virtualisation" },
 		],
 		shortDescription: {
@@ -195,6 +194,7 @@ const PROJECTS: Project[] = [
 		categories: [
 			{ en: "Web development", fr: "Développement web" },
 			{ en: "Backend development", fr: "Développement backend" },
+			{ en: "DevOps", fr: "DevOps" },
 		],
 		shortDescription: {
 			en: "Online multiplayer game inspired by slither.io, with a retro interface styled after MS-DOS and Windows 98.",
@@ -215,7 +215,6 @@ const PROJECTS: Project[] = [
 		label: "Cube3D", state: "finished", status: "open",
 		stack: ["C", "GNU Make"],
 		categories: [
-			{ en: "Graphical project", fr: "Projet graphique" },
 			{ en: "Game development", fr: "Développement de jeux" },
 			{ en: "Low-level programming", fr: "Programmation bas niveau" },
 		],

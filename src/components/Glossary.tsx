@@ -26,8 +26,8 @@ export const GLOSSARY: Record<string, Entry> = {
 	"TS": {
 		aliases: ["TypeScript"],
 		url: "https://www.typescriptlang.org",
-		en: "JavaScript with static types, compiled down to plain JavaScript.",
-		fr: "JavaScript avec des types statiques, compilé en JavaScript classique.",
+		en: "JavaScript with static types, translated into plain JavaScript before it runs.",
+		fr: "JavaScript avec des types statiques, traduit en JavaScript classique avant son exécution.",
 	},
 	"Shell": {
 		url: "https://www.gnu.org/software/bash/",
@@ -95,20 +95,10 @@ export const GLOSSARY: Record<string, Entry> = {
 		en: "Document-oriented NoSQL database that stores data as JSON-like documents.",
 		fr: "Base de données NoSQL orientée documents, qui stocke les données sous forme de documents de type JSON.",
 	},
-	"PostgreSQL": {
-		url: "https://www.postgresql.org",
-		en: "Open-source relational database known for standards compliance and advanced features.",
-		fr: "Base de données relationnelle open source réputée pour sa conformité aux standards et ses fonctionnalités avancées.",
-	},
 	"MariaDB": {
 		url: "https://mariadb.org",
 		en: "Open-source relational database forked from MySQL.",
 		fr: "Base de données relationnelle open source issue d'un fork de MySQL.",
-	},
-	"Redis": {
-		url: "https://redis.io",
-		en: "In-memory key-value store used for caching, queues and fast lookups.",
-		fr: "Base clé-valeur en mémoire, utilisée pour le cache, les files d'attente et les accès rapides.",
 	},
 
 	// security
@@ -134,16 +124,6 @@ export const GLOSSARY: Record<string, Entry> = {
 	},
 
 	// protocols
-	"TCP": {
-		url: "https://www.rfc-editor.org/rfc/rfc9293",
-		en: "Reliable, connection-oriented transport protocol: ordered delivery with retransmission of lost data.",
-		fr: "Protocole de transport fiable orienté connexion : livraison dans l'ordre avec retransmission des données perdues.",
-	},
-	"UDP": {
-		url: "https://www.rfc-editor.org/rfc/rfc768",
-		en: "Lightweight, connectionless transport protocol with no delivery guarantee, used where speed matters.",
-		fr: "Protocole de transport léger sans connexion et sans garantie de livraison, utilisé quand la vitesse prime.",
-	},
 	"SSH": {
 		url: "https://www.openssh.com",
 		en: "Protocol for secure remote login and encrypted file transfer over untrusted networks.",
@@ -175,25 +155,15 @@ export const GLOSSARY: Record<string, Entry> = {
 		fr: "Protocole qui attribue automatiquement une adresse IP et des paramètres réseau à un appareil quand il rejoint un réseau.",
 	},
 	"ASM x86-x64": {
-		aliases: ["ASM"],
+		aliases: ["ASM", "assembly", "assembleur"],
 		url: "https://en.wikipedia.org/wiki/X86_assembly_language",
-		en: "Assembly language of x86 processors, the human-readable form of machine code.",
-		fr: "Langage d'assemblage des processeurs x86, la forme lisible du code machine.",
+		en: "Assembly language of x86 and x86-64 processors, the human-readable form of machine code.",
+		fr: "Langage d'assemblage des processeurs x86 et x86-64, la forme lisible du code machine.",
 	},
 	"Windows": {
 		url: "https://www.microsoft.com/windows",
 		en: "Microsoft's operating system, the dominant desktop platform.",
 		fr: "Système d'exploitation de Microsoft, la plateforme de bureau dominante.",
-	},
-	"Rust": {
-		url: "https://www.rust-lang.org",
-		en: "Systems language that guarantees memory safety without a garbage collector.",
-		fr: "Langage système qui garantit la sécurité mémoire sans garbage collector.",
-	},
-	"Go": {
-		url: "https://go.dev",
-		en: "Go is a simple, efficient programming language developed by Google, known for its clean syntax, concurrency (goroutines) and static typing, used for building scalable applications.",
-		fr: "Go est un langage simple et efficace développé par Google, connu pour sa syntaxe claire, sa gestion de la concurrence (goroutines) et son typage statique, utilisé pour construire des applications évolutives.",
 	},
 
 	// words used in the text of the page
@@ -204,41 +174,14 @@ export const GLOSSARY: Record<string, Entry> = {
 	},
 	"42 common core": {
 		url: "https://42.fr",
-		aliases: ["tronc commun de 42", "42 core curriculum", "42 Common Core"],
+		aliases: ["tronc commun de 42", "42 core curriculum", "42 Common Core", "common core"],
 		en: "The mandatory first part of the 42 curriculum: a series of projects done through peer learning.",
 		fr: "La première partie obligatoire du cursus de 42 : une série de projets réalisés en apprentissage entre pairs.",
-	},
-	"cryptography": {
-		aliases: ["cryptographie", "Cryptography", "Cryptographie"],
-		url: "https://en.wikipedia.org/wiki/Cryptography",
-		en: "The science of securing information with mathematics: encryption, hashing and signatures keep data confidential, intact and authentic.",
-		fr: "La science qui protège l'information grâce aux mathématiques : chiffrement, hachage et signatures garantissent la confidentialité, l'intégrité et l'authenticité des données.",
-	},
-	"piscine": {
-		aliases: ["Piscine"],
-		url: "https://42.fr",
-		en: "The intensive selection bootcamp of 42, about a month long: candidates learn to code through daily projects and peer evaluation.",
-		fr: "La période de sélection intensive de 42, d'environ un mois : les candidats apprennent à coder par des projets quotidiens et l'évaluation par les pairs.",
-	},
-	"LLM": {
-		url: "https://en.wikipedia.org/wiki/Large_language_model",
-		en: "Large Language Model: an AI model trained on huge amounts of text, able to read, summarize and generate text.",
-		fr: "Large Language Model (grand modèle de langage) : un modèle d'IA entraîné sur d'énormes quantités de texte, capable de lire, résumer et générer du texte.",
 	},
 	"Django": {
 		url: "https://www.djangoproject.com",
 		en: "High-level Python web framework that comes with an ORM, authentication and an admin interface.",
 		fr: "Framework web Python de haut niveau fourni avec un ORM, l'authentification et une interface d'administration.",
-	},
-	"Adminer": {
-		url: "https://www.adminer.org",
-		en: "Lightweight database management tool delivered as a single PHP file and used from a web browser.",
-		fr: "Outil léger de gestion de bases de données, fourni dans un seul fichier PHP et utilisable depuis un navigateur web.",
-	},
-	"La Suite numérique": {
-		url: "https://lasuite.numerique.gouv.fr",
-		en: "Suite of open-source collaborative tools built for the French public administration, including Docs and Drive.",
-		fr: "Suite d'outils collaboratifs open source conçue pour l'administration française, dont Docs et Drive.",
 	},
 	"Office 365": {
 		aliases: ["Microsoft 365", "Microsoft Office"],
@@ -251,12 +194,6 @@ export const GLOSSARY: Record<string, Entry> = {
 		url: "https://en.wikipedia.org/wiki/Markdown",
 		en: "Lightweight markup language: plain text with simple symbols (#, *, -) that converts into formatted HTML, used for READMEs, documentation and note-taking.",
 		fr: "Langage de balisage léger : du texte brut avec des symboles simples (#, *, -) qui se convertit en HTML formaté, utilisé pour les README, la documentation et la prise de notes.",
-	},
-	"LaTeX": {
-		aliases: ["latex"],
-		url: "https://www.latex-project.org",
-		en: "Document preparation system built on TeX: the source is plain text with commands, compiled into a polished PDF with professional-quality typesetting, popular in academia for articles, reports and math formulas.",
-		fr: "Système de préparation de documents basé sur TeX : la source est du texte brut avec des commandes, compilé en un PDF soigné avec une typographie de qualité professionnelle, très utilisé dans l'université pour les articles, les rapports et les formules mathématiques.",
 	},
 	"DINUM": {
 		url: "https://www.numerique.gouv.fr/dinum/",
@@ -276,7 +213,7 @@ export const GLOSSARY: Record<string, Entry> = {
 	"runtime crypter": {
 		aliases: ["crypter runtime"],
 		url: "https://www.malwarebytes.com/blog/news/2015/12/malware-crypters-the-deceptive-first-layer",
-		en: "A runtime crypter is a tool that protects executed code by encrypting it to prevent static analysis and unauthorized access.",
+		en: "A runtime crypter is a tool that protects executed code by encrypting it to prevent static analysis and unauthorized access. The decryption and decompression happen in memory while the program is running.",
 		fr: "Un crypter runtime est un outil qui protège le code exécuté en le chiffrant afin d'empêcher l'analyse statique et l'accès non autorisé. Le déchiffrement et la décompression du runtime crypter se font pendant l'exécution du programme, en mémoire.",
 	},
 	"Low-level development": {
@@ -314,15 +251,9 @@ export const GLOSSARY: Record<string, Entry> = {
 		fr: "Le pentest est un processus systématique d'identification et d'exploitation de faiblesses dans un système pour évaluer son état de sécurité.",
 	},
 	"Bash": {
-		url: "https://www.ibm.com/think/topics/penetration-testing",
+		url: "https://www.gnu.org/software/bash/",
 		en: "Bash is a powerful shell scripting language used on Unix-based systems for both interactive command execution and automation tasks.", // TO CHANGE
 		fr: "Bash est un langage de script shell puissant, utilisé sur les systèmes Unix aussi bien pour l'exécution interactive de commandes que pour l'automatisation de tâches.",
-	},
-	"interactive command interpreter": {
-		aliases: ["interpréteur de commandes interactif"],
-		url: "https://www.ibm.com/think/topics/penetration-testing",
-		en: "An interactive command interpreter is a tool that allows users to input and execute commands in real-time, providing immediate feedback and results.", // TO CHANGE
-		fr: "Un interpréteur de commandes interactif est un outil qui permet aux utilisateurs de saisir et d'exécuter des commandes en temps réel, fournissant un retour immédiat et des résultats.",
 	},
 	"TUI": {
 		aliases: ["interface utilisateur en mode texte (TUI)", "text user interface (TUI)"],
@@ -330,13 +261,8 @@ export const GLOSSARY: Record<string, Entry> = {
 		en: "An interactive interface drawn in a terminal with text characters instead of graphics.",
 		fr: "Une interface interactive dessinée dans un terminal avec des caractères plutôt que des graphiques.",
 	},
-	"ncurses": {
-		url: "https://en.wikipedia.org/wiki/Ncurses",
-		en: "C library that makes it easy and quick to build text-based user interfaces (TUIs).",
-		fr: "Bibliothèque C permettant de créer facilement et rapidement des interfaces utilisateur en mode texte (TUI).",
-	},
 	"WordPress": {
-		url: "https://wordpress.com/website-builder/",
+		url: "https://wordpress.org",
 		en: "WordPress is a web content management system (CMS) that makes it easy to create and manage sites such as blogs.",
 		fr: "WordPress est un système de gestion de contenu web (CMS) permettant de créer et de gérer facilement des sites comme des blogs.",
 	},
@@ -357,19 +283,13 @@ export const GLOSSARY: Record<string, Entry> = {
 	},
 	"base de données": {
 		aliases: ["databases", "database"],
-		url: "https://www.geeksforgeeks.org/blogs/backend-development/",
+		url: "https://en.wikipedia.org/wiki/Database",
 		en: "A place where software stores information in an organized way, so that data can be added, removed, modified or viewed simply and from a central location.",
 		fr: "Endroit où un logiciel stocke des informations de façon organisée, afin de pouvoir ajouter, supprimer, modifier ou consulter ces données simplement et de façon centralisée.",
 	},
-	"librairie externe": {
-		aliases: ["external library", "bibliothèque externe"],
-		url: "https://www.geeksforgeeks.org/blogs/backend-development/",
-		en: "A file that contains a set of functions meant to be reused in other projects.",
-		fr: "Fichier qui contient un ensemble de fonctions à réutiliser dans d'autres projets.",
-	},
 	"accès anonyme": {
 		aliases: ["anonymous access"],
-		url: "https://www.geeksforgeeks.org/blogs/backend-development/",
+		url: "https://en.wikipedia.org/wiki/File_Transfer_Protocol#Anonymous_FTP",
 		en: "On many FTP servers, an option can be enabled to allow or disallow logging in to the \"anonymous\" account, giving access to the files present on the server without needing to create a guest account yourself.",
 		fr: "Sur de nombreux serveurs FTP, il est possible d'activer une option qui autorise ou non la connexion au compte « anonymous », donnant accès aux fichiers présents sur le serveur sans qu'il soit nécessaire de créer soi-même un compte invité.",
 	},
@@ -388,28 +308,8 @@ export const GLOSSARY: Record<string, Entry> = {
 		en: "Architecture that splits an application into small independent services communicating over the network.",
 		fr: "Architecture qui découpe une application en petits services indépendants qui communiquent par le réseau.",
 	},
-	"libc": {
-		url: "https://www.gnu.org/software/libc/",
-		en: "The C standard library: basic functions like printf, malloc and string handling.",
-		fr: "La bibliothèque standard du C : fonctions de base comme printf, malloc et la gestion des chaînes.",
-	},
 
 	// web
-	"HTML": {
-		url: "https://developer.mozilla.org/docs/Web/HTML",
-		en: "The markup language that structures the content of every web page.",
-		fr: "Le langage de balisage qui structure le contenu de chaque page web.",
-	},
-	"CSS": {
-		url: "https://developer.mozilla.org/docs/Web/CSS",
-		en: "The styling language that controls how HTML content looks: layout, colors, fonts and more.",
-		fr: "Le langage de style qui contrôle l'apparence du contenu HTML : mise en page, couleurs, polices et plus encore.",
-	},
-	"TailwindCSS": {
-		url: "https://tailwindcss.com",
-		en: "Utility-first CSS framework: styles elements by combining small, single-purpose classes directly in the markup.",
-		fr: "Framework CSS « utility-first » : il permet de styliser les éléments en combinant de petites classes à usage unique directement dans le balisage.",
-	},
 	"React": {
 		url: "https://react.dev",
 		en: "JavaScript library for building user interfaces out of reusable components.",
@@ -421,19 +321,10 @@ export const GLOSSARY: Record<string, Entry> = {
 		fr: "Runtime, bundler et gestionnaire de paquets JavaScript rapide et tout-en-un, utilisé ici comme serveur de ce site.",
 	},
 	"ExpressJS": {
+		aliases: ["Express"],
 		url: "https://expressjs.com",
 		en: "Minimal web framework for Node.js, used to build APIs and backend servers in JavaScript/TypeScript.",
 		fr: "Framework web minimaliste pour Node.js, utilisé pour construire des API et des serveurs backend en JavaScript/TypeScript.",
-	},
-	"JWT": {
-		url: "https://jwt.io",
-		en: "JSON Web Token: a compact, signed token format used to carry authentication and session data between a client and a server.",
-		fr: "JSON Web Token : un format de jeton compact et signé, utilisé pour transporter des données d'authentification et de session entre un client et un serveur.",
-	},
-	"WebSockets": {
-		url: "https://developer.mozilla.org/docs/Web/API/WebSockets_API",
-		en: "Protocol that keeps a persistent, two-way connection open between a client and a server, used for real-time updates like chat or live games.",
-		fr: "Protocole qui maintient une connexion persistante et bidirectionnelle entre un client et un serveur, utilisé pour le temps réel comme le chat ou les jeux en direct.",
 	},
 	"Docker Compose": {
 		url: "https://docs.docker.com/compose/",
@@ -472,11 +363,6 @@ export const GLOSSARY: Record<string, Entry> = {
 		en: "Open-source virtualization platform for running and managing virtual machines and containers on a server.",
 		fr: "Plateforme de virtualisation open source pour exécuter et gérer des machines virtuelles et des conteneurs sur un serveur.",
 	},
-	"Jenkins": {
-		url: "https://www.jenkins.io",
-		en: "Open-source automation server that builds, tests and deploys software through CI/CD pipelines.",
-		fr: "Serveur d'automatisation open source qui compile, teste et déploie des logiciels via des pipelines CI/CD.",
-	},
 
 	// homelab
 	"Raspberry Pi": {
@@ -484,54 +370,23 @@ export const GLOSSARY: Record<string, Entry> = {
 		en: "Low-cost, credit-card-sized single-board computer, often used for home servers, IoT and learning projects.",
 		fr: "Ordinateur monocarte peu coûteux, de la taille d'une carte de crédit, souvent utilisé pour des serveurs personnels, l'IoT et l'apprentissage.",
 	},
-	"Alpine Linux": {
-		url: "https://alpinelinux.org",
-		en: "Minimal Linux distribution built around musl libc and BusyBox, popular as a small, security-focused base for containers.",
-		fr: "Distribution Linux minimaliste basée sur musl libc et BusyBox, appréciée comme base légère et axée sur la sécurité pour les conteneurs.",
-	},
-	"Debian": {
-		url: "https://www.debian.org",
-		en: "Long-standing community-driven Linux distribution known for stability, and the base of many others like Ubuntu.",
-		fr: "Distribution Linux communautaire de longue date, réputée pour sa stabilité, et à la base de nombreuses autres comme Ubuntu.",
-	},
-	"Pi-hole": {
-		url: "https://pi-hole.net",
-		en: "Network-wide ad and tracker blocker that works as a DNS sinkhole, usually self-hosted on a small device like a Raspberry Pi.",
-		fr: "Bloqueur de publicités et de traqueurs à l'échelle du réseau, qui agit comme un DNS sinkhole, souvent auto-hébergé sur un petit appareil comme un Raspberry Pi.",
-	},
 	"Jellyfin": {
 		url: "https://jellyfin.org",
 		en: "Open-source, self-hosted media server for streaming your own movies, shows and music.",
 		fr: "Serveur multimédia open source et auto-hébergé pour streamer ses propres films, séries et musiques.",
-	},
-	"Uptime Kuma": {
-		url: "https://github.com/louislam/uptime-kuma",
-		en: "Self-hosted monitoring tool that checks whether services and websites are up, with alerts and status pages.",
-		fr: "Outil de monitoring auto-hébergé qui vérifie la disponibilité de services et de sites web, avec alertes et pages de statut.",
 	},
 	"Forgejo": {
 		url: "https://forgejo.org",
 		en: "Self-hosted, open-source Git server forked from Gitea, used to host repositories and code review outside GitHub.",
 		fr: "Serveur Git open source et auto-hébergé, forké de Gitea, utilisé pour héberger des dépôts et faire de la revue de code en dehors de GitHub.",
 	},
-	"REMnux": {
-		url: "https://remnux.org",
-		en: "Linux distribution preloaded with tools for reverse-engineering and analyzing malware.",
-		fr: "Distribution Linux préinstallée avec des outils pour la rétro-ingénierie et l'analyse de malwares.",
-	},
 
 	// networking
 	"Unix socket": {
 		aliases: ["Unix sockets", "sockets Unix", "socket Unix"],
-		url: "https://man7.org/linux/man-pages/man7/unix.7.html",
-		en: "Inter-process communication endpoint used to exchange data between processes, either on the same machine or over a network.",
-		fr: "Point de communication inter-processus utilisé pour échanger des données entre processus, sur une même machine ou via le réseau.",
-	},
-	"escape sequence": {
-		aliases: ["escape sequences"],
-		url: "https://en.wikipedia.org/wiki/ANSI_escape_code",
-		en: "A special sequence of characters sent to a terminal to control it, like moving the cursor or changing text color, instead of printing visible text.",
-		fr: "Une suite spéciale de caractères envoyée à un terminal pour le piloter, comme déplacer le curseur ou changer la couleur du texte, plutôt que d'afficher du texte visible.",
+		url: "https://man7.org/linux/man-pages/man7/socket.7.html",
+		en: "Endpoint through which programs exchange data on Unix systems: between processes on one machine (local sockets) or over a network (TCP/UDP sockets).",
+		fr: "Point de communication par lequel des programmes échangent des données sous Unix : entre processus d'une même machine (sockets locaux) ou via le réseau (sockets TCP/UDP).",
 	},
 
 	// platforms, people and jobs mentioned in the whoami text
@@ -542,28 +397,8 @@ export const GLOSSARY: Record<string, Entry> = {
 	},
 	"Bellingcat": {
 		url: "https://www.bellingcat.com",
-		en: "Independent international collective of researchers and investigators that uses open-source information to verify and document events, from conflicts to poisonings.",
-		fr: "Collectif international indépendant de chercheurs et d'enquêteurs qui s'appuie sur des sources ouvertes pour vérifier et documenter des événements, des conflits aux empoisonnements.",
-	},
-	"HackTheBox": {
-		url: "https://www.hackthebox.com",
-		en: "Online platform with intentionally vulnerable machines and challenges to practise hacking legally.",
-		fr: "Plateforme en ligne proposant des machines et des challenges volontairement vulnérables pour s'entraîner légalement au hacking.",
-	},
-	"TryHackMe": {
-		url: "https://tryhackme.com",
-		en: "Learning platform with guided rooms and labs in the browser that teach cybersecurity step by step.",
-		fr: "Plateforme d'apprentissage avec des « rooms » guidées et des labs dans le navigateur pour apprendre la cybersécurité pas à pas.",
-	},
-	"Root-Me": {
-		url: "https://www.root-me.org",
-		en: "French non-profit platform with hundreds of hacking challenges and virtual environments, from web to reverse engineering.",
-		fr: "Plateforme française à but non lucratif proposant des centaines de challenges et d'environnements virtuels de hacking, du web à la rétro-ingénierie.",
-	},
-	"CryptoHack": {
-		url: "https://cryptohack.org",
-		en: "Free platform to learn modern cryptography by solving challenges.",
-		fr: "Plateforme gratuite pour apprendre la cryptographie moderne en résolvant des challenges.",
+		en: "Independent international collective of researchers and investigators that relies on OSINT (open-source intelligence) to verify and document events. It became widely known for its investigations into the Skripal poisoning (2018), where it identified the suspects, the downing of flight MH17 (2014), by tracing the missile system used, and the poisoning of Alexei Navalny (2020).",
+		fr: "Collectif international indépendant de chercheurs et d'enquêteurs qui s'appuie sur l'OSINT (renseignement d'origine sources ouvertes) pour vérifier et documenter des événements. Il s'est fait connaître notamment par ses enquêtes sur l'affaire Skripal (2018), en identifiant les suspects, sur la destruction du vol MH17 (2014), en retraçant le système de missiles utilisé, et sur l'empoisonnement d'Alexeï Navalny (2020).",
 	},
 	"SOC": {
 		url: "https://en.wikipedia.org/wiki/Security_operations_center",
@@ -599,10 +434,111 @@ export const GLOSSARY: Record<string, Entry> = {
 		en: "An idiom from Alice in Wonderland: a subject so absorbing that you keep going deeper and deeper into it.",
 		fr: "Expression tirée d'Alice au pays des merveilles : un sujet si captivant qu'on s'y enfonce de plus en plus profondément.",
 	},
-	"manga": {
-		aliases: ["mangas"],
-		url: "https://en.wikipedia.org/wiki/Manga",
-		en: "Japanese comics, read from right to left, covering every genre from action to everyday life.",
-		fr: "Bandes dessinées japonaises, lues de droite à gauche, qui couvrent tous les genres, de l'action à la vie quotidienne.",
+
+	// concepts and tools named in the project descriptions
+	"Anubis": {
+		url: "https://anubis.techaro.lol",
+		en: "Open-source web firewall that asks each visitor's browser to solve a small proof-of-work puzzle, which blocks bots and AI scrapers without bothering real people.",
+		fr: "Pare-feu web open source qui demande au navigateur de chaque visiteur de résoudre un petit calcul (preuve de travail), ce qui bloque les bots et les scrapers d'IA sans gêner les vrais utilisateurs.",
+	},
+	"miniLibX": {
+		url: "https://github.com/42Paris/minilibx-linux",
+		en: "Very small graphics library provided by 42 for opening a window, drawing pixels and reading keyboard and mouse events.",
+		fr: "Toute petite bibliothèque graphique fournie par 42 pour ouvrir une fenêtre, dessiner des pixels et lire les événements du clavier et de la souris.",
+	},
+	"Wolfenstein 3D": {
+		url: "https://en.wikipedia.org/wiki/Wolfenstein_3D",
+		en: "First-person shooter released in 1992 by id Software, one of the games that made 3D graphics popular on the PC.",
+		fr: "Jeu de tir à la première personne sorti en 1992 chez id Software, l'un des jeux qui ont popularisé la 3D sur PC.",
+	},
+	"slither.io": {
+		url: "https://slither.io",
+		en: "Online multiplayer browser game where each player controls a growing snake and tries to make the others crash into it.",
+		fr: "Jeu multijoueur en ligne dans le navigateur où chaque joueur dirige un serpent qui grandit et cherche à faire percuter les autres contre lui.",
+	},
+	"Kanagawa": {
+		aliases: ["Kanagawa Dragon"],
+		url: "https://github.com/rebelot/kanagawa.nvim",
+		en: "Dark color palette inspired by Hokusai's The Great Wave off Kanagawa, born as a Neovim theme; its Dragon variant is the darker, more muted one.",
+		fr: "Palette de couleurs sombres inspirée de La Grande Vague de Kanagawa d'Hokusai, née comme thème Neovim ; la variante Dragon est la plus sombre et la plus sobre.",
+	},
+	"Gutmann method": {
+		aliases: ["algorithme de Gutmann", "méthode de Gutmann"],
+		url: "https://en.wikipedia.org/wiki/Gutmann_method",
+		en: "Secure-deletion technique that overwrites data 35 times with specific patterns, designed for the old magnetic hard drives.",
+		fr: "Technique d'effacement sécurisé qui réécrit les données 35 fois avec des motifs précis, conçue pour les anciens disques durs magnétiques.",
+	},
+	"AST": {
+		aliases: ["abstract syntax tree", "arbre syntaxique abstrait"],
+		url: "https://en.wikipedia.org/wiki/Abstract_syntax_tree",
+		en: "Abstract syntax tree: a tree representing the structure of a command or program, built when the text is analyzed so that it can then be executed.",
+		fr: "Abstract syntax tree (arbre syntaxique abstrait) : un arbre qui représente la structure d'une commande ou d'un programme, construit lors de l'analyse du texte pour pouvoir ensuite l'exécuter.",
+	},
+	"builtin": {
+		aliases: ["builtins"],
+		url: "https://www.gnu.org/software/bash/manual/html_node/Shell-Builtin-Commands.html",
+		en: "Command built into the shell itself rather than a separate program; cd, for example, has to be one because it changes the shell's own working directory.",
+		fr: "Commande intégrée au shell lui-même plutôt que programme séparé ; cd, par exemple, doit en être une car elle modifie le répertoire courant du shell.",
+	},
+	"$PATH": {
+		url: "https://en.wikipedia.org/wiki/PATH_(variable)",
+		en: "Environment variable listing the directories where the shell looks for the program behind each command you type.",
+		fr: "Variable d'environnement qui liste les dossiers où le shell cherche le programme correspondant à chaque commande saisie.",
+	},
+	"pipe": {
+		aliases: ["pipes", "Unix pipes", "pipes Unix", "pipe()"],
+		url: "https://man7.org/linux/man-pages/man7/pipe.7.html",
+		en: "Unix mechanism that sends the output of one process straight into the input of another, like in ls | grep txt.",
+		fr: "Mécanisme Unix qui envoie la sortie d'un processus directement en entrée d'un autre, comme dans ls | grep txt.",
+	},
+	"thread": {
+		aliases: ["threads"],
+		url: "https://en.wikipedia.org/wiki/Thread_(computing)",
+		en: "Independent flow of execution inside a program; several threads can run at the same time, for example on different CPU cores.",
+		fr: "Flux d'exécution indépendant à l'intérieur d'un programme ; plusieurs threads peuvent tourner en même temps, par exemple sur différents coeurs du processeur.",
+	},
+	"poll": {
+		url: "https://man7.org/linux/man-pages/man2/poll.2.html",
+		en: "System call that waits until one of many sockets or files is ready to be read or written, so a single process can serve many clients.",
+		fr: "Appel système qui attend que l'un de nombreux sockets ou fichiers soit prêt à être lu ou écrit, pour qu'un seul processus puisse servir de nombreux clients.",
+	},
+	"I/O multiplexing": {
+		aliases: ["multiplexage d'entrées/sorties", "multiplexage"],
+		url: "https://beej.us/guide/bgnet/html/#poll",
+		en: "Watching many connections from a single process and reacting to whichever one is ready, instead of dedicating a thread or process to each client.",
+		fr: "Surveiller de nombreuses connexions depuis un seul processus et réagir à celle qui est prête, plutôt que de dédier un thread ou un processus à chaque client.",
+	},
+	"Dockerfile": {
+		aliases: ["Dockerfiles"],
+		url: "https://docs.docker.com/reference/dockerfile/",
+		en: "Text file that lists the steps to build a Docker image: base system, packages to install, files to copy and command to run.",
+		fr: "Fichier texte qui liste les étapes de construction d'une image Docker : système de base, paquets à installer, fichiers à copier et commande à lancer.",
+	},
+	"virtual machine": {
+		aliases: ["virtual machines", "machine virtuelle", "machines virtuelles"],
+		url: "https://en.wikipedia.org/wiki/Virtual_machine",
+		en: "A computer simulated in software, with its own operating system, running isolated inside a real machine.",
+		fr: "Un ordinateur simulé par logiciel, avec son propre système d'exploitation, qui tourne de façon isolée à l'intérieur d'une vraie machine.",
+	},
+	"port forwarding": {
+		url: "https://en.wikipedia.org/wiki/Port_forwarding",
+		en: "Router rule that sends incoming traffic on a given port to a specific machine of the local network, so a service can be reached from the internet.",
+		fr: "Règle du routeur qui envoie le trafic entrant sur un port donné vers une machine précise du réseau local, pour qu'un service soit joignable depuis Internet.",
+	},
+	"managed switch": {
+		aliases: ["switch manageable"],
+		url: "https://en.wikipedia.org/wiki/Network_switch",
+		en: "Network switch that can be configured (VLANs, port settings, monitoring), unlike a basic switch that simply connects devices.",
+		fr: "Switch réseau que l'on peut configurer (VLAN, réglages des ports, supervision), contrairement à un switch basique qui se contente de relier des appareils.",
+	},
+	"NoSQL": {
+		url: "https://en.wikipedia.org/wiki/NoSQL",
+		en: "Family of databases that do not use the classic tables-and-SQL model: data is stored as documents, key-value pairs or graphs, for example.",
+		fr: "Famille de bases de données qui n'utilisent pas le modèle classique tables + SQL : les données sont stockées par exemple sous forme de documents, de paires clé-valeur ou de graphes.",
+	},
+	"API": {
+		url: "https://en.wikipedia.org/wiki/API",
+		en: "Application Programming Interface: the set of requests a program accepts so that other programs can use it, for example a website asking its server for data.",
+		fr: "Application Programming Interface : l'ensemble des requêtes qu'un programme accepte pour que d'autres programmes puissent l'utiliser, par exemple un site web qui demande des données à son serveur.",
 	},
 };

@@ -365,7 +365,7 @@ a
 
 .skill_group
 {
-	min-width: 12ch;
+	min-width: 14ch;
 	font-family: monaspaceArgon-Medium;
 	color: var(--muted);
 }
@@ -407,12 +407,32 @@ a
 .project_state--done { color: var(--terminal-green-bold); }
 .project_state--wip  { color: var(--terminal-yellow-bold); }
 
-/* stack/tech list on the frontpage, shown on its own line below the project row */
+/* one line below the project row: languages/tools on the left,
+   project categories (offensive security, graphical project, …) right-aligned,
+   under the open/closed-source tag */
+.project .project_meta
+{
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0 2rem;
+	margin: 0.3rem 0 0;
+}
+
 .project .project_stack
 {
-	margin: 0.3rem 0 0;
+	margin: 0;
 	font-family: monaspaceArgon-Light;
 	color: var(--muted);
+}
+
+.project .project_categories
+{
+	margin: 0;
+	font-family: monaspaceArgon-Light;
+	color: var(--muted);
+	opacity: 0.8;
+	text-align: right;
 }
 
 .project_desc
@@ -950,6 +970,12 @@ button.link
 	.project_state
 	{
 		min-width: 0;
+	}
+
+	/* the categories wrap under the tools line: align them left like the rest */
+	.project .project_categories
+	{
+		text-align: left;
 	}
 }
 

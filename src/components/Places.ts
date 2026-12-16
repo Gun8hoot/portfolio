@@ -23,12 +23,12 @@ export const PLACES: Record<string, PlaceEntry> = {
 		zoom: 11,
 		label: { en: "Paris, France", fr: "Paris, France" },
 	},
-	"Isle of Oléron": {
-		aliases: ["Île d'Oléron"],
-		lat: 45.92,
-		lon: -1.3,
-		zoom: 10,
-		label: { en: "Isle of Oléron, France", fr: "Île d'Oléron, France" },
+	"Forty-Two": {
+		aliases: ["Forty-Two, Isle of Oléron", "Forty-Two, Île d'Oléron"],
+		lat: 45.987950,
+		lon: -1.247045,
+		zoom: 16,
+		label: { en: "Forty-Two, Isle of Oléron, France", fr: "Forty-Two, Île d'Oléron, France" },
 	},
 };
 

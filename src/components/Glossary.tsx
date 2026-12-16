@@ -240,6 +240,24 @@ export const GLOSSARY: Record<string, Entry> = {
 		en: "Suite of open-source collaborative tools built for the French public administration, including Docs and Drive.",
 		fr: "Suite d'outils collaboratifs open source conçue pour l'administration française, dont Docs et Drive.",
 	},
+	"Office 365": {
+		aliases: ["Microsoft 365", "Microsoft Office"],
+		url: "https://www.microsoft.com/microsoft-365",
+		en: "Microsoft's office suite: Word for text documents, Excel for spreadsheets, PowerPoint for slides, plus tools like Outlook, Teams and SharePoint for collaboration.",
+		fr: "La suite bureautique de Microsoft : Word pour les documents texte, Excel pour les tableurs, PowerPoint pour les présentations, plus des outils comme Outlook, Teams et SharePoint pour la collaboration.",
+	},
+	"Markdown": {
+		aliases: ["markdown"],
+		url: "https://en.wikipedia.org/wiki/Markdown",
+		en: "Lightweight markup language: plain text with simple symbols (#, *, -) that converts into formatted HTML, used for READMEs, documentation and note-taking.",
+		fr: "Langage de balisage léger : du texte brut avec des symboles simples (#, *, -) qui se convertit en HTML formaté, utilisé pour les README, la documentation et la prise de notes.",
+	},
+	"LaTeX": {
+		aliases: ["latex"],
+		url: "https://www.latex-project.org",
+		en: "Document preparation system built on TeX: the source is plain text with commands, compiled into a polished PDF with professional-quality typesetting, popular in academia for articles, reports and math formulas.",
+		fr: "Système de préparation de documents basé sur TeX : la source est du texte brut avec des commandes, compilé en un PDF soigné avec une typographie de qualité professionnelle, très utilisé dans l'université pour les articles, les rapports et les formules mathématiques.",
+	},
 	"DINUM": {
 		url: "https://www.numerique.gouv.fr/dinum/",
 		en: "The French interministerial digital directorate, in charge of the State's digital strategy.",
@@ -282,6 +300,12 @@ export const GLOSSARY: Record<string, Entry> = {
 		url: "https://www.crowdstrike.com/en-us/cybersecurity-101/malware/wiper-attack/",
 		en: "A wiper is malicious software designed to delete or destroy data on a system, rendering it inaccessible or unrecoverable.",
 		fr: "Un wiper est un logiciel malveillant conçu pour effacer ou détruire les données sur un système, les rendant inaccessibles ou irrécupérables.",
+	},
+	"malware": {
+		aliases: ["malwares", "Malware", "Malwares"],
+		url: "https://en.wikipedia.org/wiki/Malware",
+		en: "Short for \"malicious software\": any program designed to harm a system, steal data or take control of it — from viruses and worms to ransomware, spyware and wipers.",
+		fr: "Contraction de « logiciel malveillant » : tout programme conçu pour nuire à un système, voler des données ou en prendre le contrôle — des virus et vers aux ransomwares, spywares et wipers.",
 	},
 	"Penetration testing": {
 		aliases: ["pentest", "pentesting", "Pentesting"],

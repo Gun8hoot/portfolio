@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "bun --hot src/index.ts",
     "build": "bun build ./src/index.html --outdir=dist --sourcemap --target=browser --minify --define:process.env.NODE_ENV='\"production\"' --env='BUN_PUBLIC_*'",
-    "start": "NODE_ENV=production bun src/index.ts"
+    "start": "NODE_ENV=production bun src/index.ts",
+    "typecheck": "bun check"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
@@ -23,5 +24,6 @@
   },
   "peerDependencies": {
     "typescript": "^7"
-  }
+  },
+  "module": "src/index.ts"
 }

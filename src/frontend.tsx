@@ -5,9 +5,8 @@
  * It is included in `src/index.html`.
  */
 
-import { StrictMode, useState } from "react";
+import { StrictMode, Suspense, lazy, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Boot } from "./components/Boot";
 import { PreBoot } from "./components/PreBoot";
 import { Portfolio } from "./components/Portfolio";
 import { LangToggle, useLang } from "./components/Lang";
@@ -43,6 +42,12 @@ const BOOT_DISABLED = ["1", "true", "yes", "on"].includes(
 
 type Stage = "off" | "booting" | "on";
 
+// The boot screen only ever shows when the intro animations are on: visitors who turned
+// them off never download its code. The chunk is warmed up while the power-on screen
+// waits for its click, so it is ready before the kernel log has to start.
+const loadBoot = () => import("./components/Boot");
+const Boot = lazy(() => loadBoot().then((m) => ({ default: m.Boot })));
+
 function App() {
 	const [animSetting, setAnim] = useAnimations();
 	const anim = animSetting && !BOOT_DISABLED;
@@ -59,10 +64,22 @@ function App() {
 		if (!on && stage === "off") showPage();
 	};
 
+	// While the power-on screen is up, fetch the boot screen's code: nothing competes
+	// with it then, and the boot only starts once the visitor clicks anyway.
+	useEffect(() => {
+		if (stage === "off") void loadBoot();
+	}, [stage]);
+
 	return (
 		<>
 			{stage === "off" && <PreBoot lang={lang} onPowerOn={() => setStage("booting")} />}
-			{stage === "booting" && <Boot lang={lang} onDone={showPage} />}
+			{stage === "booting" && (
+				// fallback={null}: if the chunk is not there yet, the screen simply stays
+				// dark a moment longer before the kernel log starts.
+				<Suspense fallback={null}>
+					<Boot lang={lang} onDone={showPage} />
+				</Suspense>
+			)}
 			{stage === "on" && <Portfolio lang={lang} animated={anim} />}
 			{/* first visit only: offers a tour once the boot is over */}
 			{/* with the intro animation, the box waits for the lines to finish falling */}

@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import "leaflet/dist/leaflet.css";
 import type { Lang } from "./Glossary";
 import { PLACES, osmUrl } from "./Places";
 
@@ -32,7 +31,7 @@ const PlaceContext = createContext<PlaceApi>({
 	leave() {},
 });
 
-/* ---------- the map itself (Leaflet is loaded the first time a map opens) ---------- */
+/* ---------- the map itself (Leaflet, JS and CSS, is loaded the first time a map opens) ---------- */
 function PlaceMap({ place }: { place: string }) {
 	const ref = useRef<HTMLDivElement>(null);
 
@@ -41,7 +40,7 @@ function PlaceMap({ place }: { place: string }) {
 		let cancelled = false;
 		let map: import("leaflet").Map | undefined;
 
-		import("leaflet").then((mod) => {
+		Promise.all([import("leaflet"), import("leaflet/dist/leaflet.css")]).then(([mod]) => {
 			const L: typeof import("leaflet") = (mod as any).default ?? mod;
 			if (cancelled || !ref.current) return;
 

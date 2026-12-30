@@ -56,7 +56,7 @@ export function PictureWindow({
 					</button>
 				</div>
 				<div className="picture_window_body">
-					<img src={src} alt="" />
+					<img src={src} alt="" decoding="async" />
 				</div>
 			</div>
 		</div>

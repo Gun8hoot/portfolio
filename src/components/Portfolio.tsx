@@ -1,8 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import type { Lang, Localized } from "./Glossary";
 import { Term, TermProvider, renderTerms } from "./Term";
-import { ProjectWindow } from "./ProjectWindow";
 import type { ProjectWindowData } from "./ProjectWindow";
 import { ContactForm } from "./ContactForm";
 import { CopyToast, useCopyToast } from "./CopyToast";
@@ -16,6 +15,13 @@ import ctrl_tuiPreview from "../assets/images/preview/ctrl_tui.png";
 import cube3dPreview from "../assets/images/preview/cube3d.gif";
 import transcendencePreview from "../assets/images/preview/transcendence.gif";
 import minishellPreview from "../assets/images/preview/minishell.gif";
+
+// The ProjectWindow only ever appears on a click, so it gets its own chunk instead of the
+// main bundle: it is warmed up as soon as the visitor shows interest in a project (hover,
+// focus — see primeProject) and shortly after the page appears, so by the time a window
+// actually opens the chunk is loaded and the Suspense fallback below stays invisible.
+const loadProjectWindow = () => import("./ProjectWindow");
+const ProjectWindow = lazy(() => loadProjectWindow().then((m) => ({ default: m.ProjectWindow })));
 
 type Profile = { label: string; href: string };
 export type Project = {
@@ -52,7 +58,7 @@ const UI = {
 		titles: { description: "whoami", skills: "skills", projects: "projects", hackathons: "hackathons", links: "links", contact: "contact" },
 		intro: `Hi, I'm Nathan "Gun8hoot" Clavel, a student at 42 Le Havre (France), aspiring to build a career in cybersecurity.`,
 		story: [
-			"I have been using computers since I was very young, but cybersecurity only really caught my attention when I came across videos and articles about the work of Bellingcat. The way they use OSINT in their research impressed me so much that I started digging into it myself.",
+			"I have been using computers since I was very young, but cybersecurity only really caught my attention when I came across videos and articles about the work of the Bellingcat collective. The way they use OSINT in their research impressed me so much that I started digging into it myself.",
 			"From there I moved on to pentesting, then to low-level development and reverse engineering, and I have been falling deeper down the computer science rabbit hole ever since.",
 		],
 		searching: "I'm currently looking for a 4 to 6-month internship, mainly in system administration, anywhere in France, starting in January 2027.",
@@ -80,7 +86,7 @@ const UI = {
 		titles: { description: "whoami", skills: "compétences", projects: "projets", hackathons: "hackathons", links: "liens", contact: "contact" },
 		intro: `Bonjour, je suis Nathan « Gun8hoot » Clavel, étudiant à 42 Le Havre (France), avec pour ambition de faire carrière dans la cybersécurité.`,
 		story: [
-			"J'utilise des ordinateurs depuis tout petit, mais je ne me suis vraiment intéressé à la cybersécurité qu'en tombant sur des vidéos et des articles parlant du travail de Bellingcat. La façon dont ils utilisent l'OSINT dans leurs recherches m'a tellement impressionné que je me suis mis à creuser le sujet par moi-même.",
+			"J'utilise des ordinateurs depuis tout petit, mais je ne me suis vraiment intéressé à la cybersécurité qu'en tombant sur des vidéos et des articles parlant du travail du collectif Bellingcat. La façon dont ils utilisent l'OSINT dans leurs recherches m'a tellement impressionné que je me suis mis à creuser le sujet par moi-même.",
 			"Je suis ensuite passé au pentest, puis au développement bas niveau et à la rétro-ingénierie, et depuis, je m'enfonce toujours plus profondément dans l'informatique.",
 		],
 		searching: "Je suis actuellement à la recherche d'un stage de 4 à 6 mois, principalement en administration système, dans la France entière, à partir de janvier 2027.", // TO CREATE REDIRECTION
@@ -427,7 +433,12 @@ export function Portfolio({ lang, animated = false }: { lang: Lang; animated?: b
 	const mainRef = useRef<HTMLElement>(null);
 	const t = UI[lang];
 	const [openProject, setOpenProject] = useState<ProjectWindowData | null>(null);
-	const [brokenPictures, setBrokenPictures] = useState<Set<string>>(new Set());
+	// Placeholder pictures ("" while a screenshot does not exist yet) are known broken
+	// without any request: seed them so those windows open in the full-width layout
+	// right away, like the old eager preload did.
+	const [brokenPictures, setBrokenPictures] = useState<Set<string>>(
+		() => new Set([...PROJECTS, ...HACKATHONS].filter((p) => !p.picture).map((p) => p.picture)),
+	);
 	const copyToast = useCopyToast();
 
 	// Clicking the Email link copies the address instead of opening the visitor's mail client.
@@ -475,18 +486,30 @@ export function Portfolio({ lang, animated = false }: { lang: Lang; animated?: b
 		}
 	}, [intro]);
 
-	// Preload every project's picture as soon as the page loads, so by the time
-	// someone actually opens a window we already know which pictures are broken
-	// and ProjectWindow can pick the right layout on its first paint — rather
-	// than starting with the picture column and only discovering it's missing
-	// (via the <img>'s onError) after the window has already been shown.
+	// Touch visitors get no hover: warm the ProjectWindow chunk a little after the page
+	// appears, so a first tap still opens the window instantly (its picture then loads
+	// on the tap itself, via primeProject inside the onClick).
 	useEffect(() => {
-		for (const { picture } of [...PROJECTS, ...HACKATHONS]) {
-			const img = new Image();
-			img.onerror = () => setBrokenPictures((prev) => new Set(prev).add(picture));
-			img.src = picture;
-		}
+		const id = window.setTimeout(() => void loadProjectWindow(), 1500);
+		return () => window.clearTimeout(id);
 	}, []);
+
+	// Hover / keyboard focus: the visitor is one step from opening this project's window.
+	// Fetch that project's picture (the preview GIFs weigh up to 17 MB — nothing is
+	// downloaded before this point) and make sure the ProjectWindow chunk is loaded, so
+	// both are ready before the click lands. A failing picture is remembered the same way
+	// the old page-load preload did, so the window still opens in the full-width layout
+	// on its very first paint.
+	const primed = useRef<Set<string>>(new Set());
+	const primeProject = (picture: string) => {
+		void loadProjectWindow();
+		if (!picture || primed.current.has(picture)) return;
+		primed.current.add(picture);
+		const img = new Image();
+		img.onerror = () =>
+			setBrokenPictures((prev) => (prev.has(picture) ? prev : new Set(prev).add(picture)));
+		img.src = picture;
+	};
 
 	return (
 		<TermProvider lang={lang}>
@@ -531,11 +554,21 @@ export function Portfolio({ lang, animated = false }: { lang: Lang; animated?: b
 				<h2 className="section_title">{t.titles.projects}</h2>
 				<ul className="project">
 					{PROJECTS.map((project) => {
-						const { label, state, status, stack, categories, shortDescription } = project;
+						const { label, state, status, stack, categories, shortDescription, picture } = project;
 						return (
 							<li key={label}>
-								{/* clicking a project opens the ProjectWindow instead of navigating away */}
-								<button type="button" className="link" onClick={() => setOpenProject(project)}>
+								{/* clicking a project opens the ProjectWindow instead of navigating away;
+							    hover / focus fetches its picture first (lazy, see primeProject) */}
+								<button
+								type="button"
+								className="link"
+								onPointerEnter={() => primeProject(picture)}
+								onFocus={() => primeProject(picture)}
+								onClick={() => {
+									primeProject(picture);
+									setOpenProject(project);
+								}}
+							>
 									<span className="link_name">{label}</span>
 									<span className={`project_state ${state === "finished" ? "project_state--done" : "project_state--wip"}`}>{t.states[state]}</span>
 									<span className="link_url">{t.statuses[status]}</span>
@@ -555,22 +588,26 @@ export function Portfolio({ lang, animated = false }: { lang: Lang; animated?: b
 				</ul>
 
 				{openProject && (
-					<ProjectWindow
-						key={openProject.label}
-						project={openProject}
-						lang={lang}
-						pictureBroken={brokenPictures.has(openProject.picture)}
-						ui={{
-							description: t.project.description,
-							learned: t.project.learned,
-							viewRepo: t.project.viewRepo,
-							close: t.project.close,
-							enlarge: t.project.enlarge,
-							states: t.states,
-							statuses: t.statuses,
-						}}
-						onClose={() => setOpenProject(null)}
-					/>
+					// the fallback is the dimmed backdrop alone, so even the very first window
+					// gives instant feedback if its chunk is not loaded yet
+					<Suspense fallback={<div className="project_overlay" />}>
+						<ProjectWindow
+							key={openProject.label}
+							project={openProject}
+							lang={lang}
+							pictureBroken={brokenPictures.has(openProject.picture)}
+							ui={{
+								description: t.project.description,
+								learned: t.project.learned,
+								viewRepo: t.project.viewRepo,
+								close: t.project.close,
+								enlarge: t.project.enlarge,
+								states: t.states,
+								statuses: t.statuses,
+							}}
+							onClose={() => setOpenProject(null)}
+						/>
+					</Suspense>
 				)}
 
 				{HACKATHONS.length > 0 && (
@@ -578,11 +615,21 @@ export function Portfolio({ lang, animated = false }: { lang: Lang; animated?: b
 						<h2 className="section_title">{t.titles.hackathons}</h2>
 						<ul className="hackathons">
 							{HACKATHONS.map((hackathon) => {
-								const { name, status, organizer, date, duration, location, position } = hackathon;
+								const { name, status, organizer, date, duration, location, position, picture } = hackathon;
 								return (
 								<li key={`${name}-${date}`}>
-									{/* like a project: opens the ProjectWindow instead of navigating away */}
-									<button type="button" className="link" onClick={() => setOpenProject(hackathonWindow(hackathon))}>
+									{/* like a project: opens the ProjectWindow instead of navigating away,
+								    with the same hover / focus prefetch of its picture */}
+									<button
+									type="button"
+									className="link"
+									onPointerEnter={() => primeProject(picture)}
+									onFocus={() => primeProject(picture)}
+									onClick={() => {
+										primeProject(picture);
+										setOpenProject(hackathonWindow(hackathon));
+									}}
+								>
 										<span className="link_name">{name}</span>
 										<span className="hack_position">{position[lang]}</span>
 										<span className="link_url">{t.statuses[status]}</span>

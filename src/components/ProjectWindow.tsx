@@ -34,7 +34,7 @@ export function ProjectWindow({
 	project: ProjectWindowData;
 	lang: Lang;
 	ui: UIText;
-	// Known from a preload done earlier (see Portfolio.tsx), so the full-width
+	// Known from the hover/focus-time prefetch (see Portfolio.tsx), so the full-width
 	// layout can render on the very first paint instead of being discovered
 	// after the fact by the <img>'s onError below — which would mean an
 	// already-painted window visibly re-laying itself out a frame later.
@@ -124,7 +124,7 @@ export function ProjectWindow({
 								aria-label={ui.enlarge}
 								title={ui.enlarge}
 							>
-								<img src={project.picture} alt="" onError={() => setPictureFailed(true)} />
+								<img src={project.picture} alt="" decoding="async" onError={() => setPictureFailed(true)} />
 							</button>
 						</div>
 					)}

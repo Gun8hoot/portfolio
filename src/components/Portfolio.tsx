@@ -55,7 +55,7 @@ const UI = {
 			"I have been using computers since I was very young, but cybersecurity only really caught my attention when I came across videos and articles about the work of Bellingcat. The way they use OSINT in their research impressed me so much that I started digging into it myself.",
 			"From there I moved on to pentesting, then to low-level development and reverse engineering, and I have been falling deeper down the computer science rabbit hole ever since.",
 		],
-		searching: "I'm currently looking for an internship or apprenticeship in network/system administration, SOC analysis or DevOps/DevSecOps, between Paris and Le Havre.",
+		searching: "I'm currently looking for a 4 to 6-month internship, mainly in system administration, anywhere in France, starting in January 2027.",
 		ssh: "A terminal version of this portfolio is available. To access it, log in using: ssh portfolio@nathan.clavel.sh",
 		states: { finished: "Finished", wip: "In progress" },
 		statuses: { open: "Open source", closed: "Closed source" },
@@ -80,10 +80,10 @@ const UI = {
 		titles: { description: "whoami", skills: "compétences", projects: "projets", hackathons: "hackathons", links: "liens", contact: "contact" },
 		intro: `Bonjour, je suis Nathan « Gun8hoot » Clavel, étudiant à 42 Le Havre (France), avec pour ambition de faire carrière dans la cybersécurité.`,
 		story: [
-			"J'utilise des ordinateurs depuis tout petit, mais je ne me suis vraiment intéressé à la cybersécurité qu'en tombant sur des vidéos et des articles relatant le travail de Bellingcat. La façon dont ils utilisent l'OSINT dans leurs recherches m'a tellement impressionné que je me suis mis à creuser le sujet par moi-même.",
+			"J'utilise des ordinateurs depuis tout petit, mais je ne me suis vraiment intéressé à la cybersécurité qu'en tombant sur des vidéos et des articles parlant du travail de Bellingcat. La façon dont ils utilisent l'OSINT dans leurs recherches m'a tellement impressionné que je me suis mis à creuser le sujet par moi-même.",
 			"Je suis ensuite passé au pentest, puis au développement bas niveau et à la rétro-ingénierie, et depuis, je m'enfonce toujours plus profondément dans l'informatique.",
 		],
-		searching: "Je suis actuellement à la recherche d'un stage ou d'une alternance en administration réseau/système, en analyse SOC ou en DevOps/DevSecOps, entre Paris et Le Havre.", // TO CREATE REDIRECTION
+		searching: "Je suis actuellement à la recherche d'un stage de 4 à 6 mois, principalement en administration système, dans la France entière, à partir de janvier 2027.", // TO CREATE REDIRECTION
 		ssh: "Une version « terminal » de ce portfolio est disponible. Pour y accéder, connectez-vous à l'aide de : ssh portfolio@nathan.clavel.sh",
 		states: { finished: "Terminé", wip: "En cours" },
 		statuses: { open: "Open source", closed: "Code fermé" },
@@ -132,12 +132,12 @@ const PROJECTS: Project[] = [
 			fr: "Un crypter runtime pour binaires ELF, qui les compresse avec LZ4 et les chiffre en AES-256 avant leur exécution.",
 		},
 		description: {
-			en: "Midona takes an ELF binary, compresses it using the LZ4 algorithm and encrypts it with AES-256. At runtime, the program unlocks in memory without ever writing the decrypted version back to disk, making reverse engineering significantly harder.",
-			fr: "Midona prend un programme ELF, le compresse grâce à l'algorithme LZ4 et le chiffre en AES-256. Lors de son exécution, le programme se déverrouille en mémoire sans jamais réécrire la version déchiffrée sur le disque, ce qui complique la rétro-ingénierie.",
+			en: "Midona takes an ELF binary, compresses it with LZ4 and encrypts it with AES-256. At runtime, the program decrypts itself in memory without ever writing the unencrypted version back to disk, which makes reverse engineering much harder.",
+			fr: "Midona prend un programme ELF, le compresse avec LZ4 et le chiffre en AES-256. À l'exécution, le programme se déchiffre en mémoire sans jamais écrire la version en clair sur le disque, ce qui complique la rétro-ingénierie.",
 		},
 		learned: {
 			en: "Implementing AES-256 and LZ4 myself gave me a real understanding of how these two algorithms work internally. It was also the first time I got to apply my assembly skills on a concrete project, after having learned them in a more theoretical setting. Finally, working directly with ELF files taught me their structure in depth.",
-			fr: "Implémenter moi-même AES-256 et LZ4 m'a permis de vraiment comprendre le fonctionnement interne de ces deux algorithmes. Ça a aussi été l'occasion de mettre en pratique mes compétences en assembleur sur un projet concret pour la première fois, après les avoir acquises de façon plus théorique. Enfin, travailler directement sur des fichiers ELF m'a permis d'en comprendre la structure en profondeur.",
+			fr: "Implémenter moi-même AES-256 et LZ4 m'a fait vraiment comprendre le fonctionnement interne de ces deux algorithmes. Ça a aussi été l'occasion de mettre en pratique mes compétences en assembleur sur un projet concret pour la première fois, après les avoir acquises de façon plus théorique. Enfin, travailler directement sur des fichiers ELF m'a permis d'en comprendre la structure en profondeur.",
 		},
 		picture: midonaPicture,
 		href: "https://github.com/Gun8hoot/Midona",
@@ -156,12 +156,12 @@ const PROJECTS: Project[] = [
 			fr: "Infrastructure à trois noeuds dédiée à l'auto-hébergement de services et à l'analyse de malware en environnement isolé.",
 		},
 		description: {
-			en: "My homelab is made of three machines with very different jobs. The first, a Raspberry Pi, hosts services I use every day: ad blocking, a media server, a monitoring dashboard and my own Git server. The second, a laptop running Proxmox, is mainly a sealed-off lab where I can safely open and study malware inside virtual machines, fully cut off from the rest of my network, but it also runs regular virtual machines for other work. The third laptop handles file storage and processing services such as Jellyfin and Forgejo.",
-			fr: "Mon homelab est composé de trois machines aux rôles bien distincts. La première, un Raspberry Pi, héberge des services que j'utilise au quotidien : blocage de publicités, serveur multimédia, tableau de bord de supervision et mon propre serveur Git. La deuxième, un portable sous Proxmox, sert avant tout de laboratoire isolé où je peux étudier des malwares en toute sécurité dans des machines virtuelles, complètement coupées du reste de mon réseau, mais fait aussi tourner des machines virtuelles classiques pour d'autres travaux. Le troisième portable gère les services de stockage et de traitement de fichiers, comme Jellyfin et Forgejo.",
+			en: "My homelab is made of three machines with very different jobs. The first, a Raspberry Pi, hosts services I use every day: ad blocking, a media server, a monitoring dashboard and my own Git server. The second, a laptop running Proxmox, is mainly a lab where I can safely open and study malware inside virtual machines, fully cut off from the rest of my network, but it also runs regular virtual machines for other work. The third laptop handles file storage and processing services such as Jellyfin and Forgejo.",
+			fr: "Mon homelab est composé de trois machines aux rôles bien distincts. La première, un Raspberry Pi, héberge des services que j'utilise au quotidien : blocage de publicités, serveur multimédia, tableau de bord de supervision et mon propre serveur Git. La deuxième, un portable sous Proxmox, sert avant tout de laboratoire où je peux étudier des malwares en toute sécurité dans des machines virtuelles, complètement coupées du reste de mon réseau, mais fait aussi tourner des machines virtuelles classiques pour d'autres travaux. Le troisième portable gère les services de stockage et de traitement de fichiers, comme Jellyfin et Forgejo.",
 		},
 		learned: {
-			en: "This project helped me strengthen my network administration skills, particularly around DNS configuration, port forwarding, and configuring a managed switch, which I had never done before. It also taught me what it takes to build and maintain a self-hosted infrastructure over time, especially properly configuring each service. It was also my first experience with Proxmox.",
-			fr: "Ce projet m'a permis de renforcer mes compétences en administration réseau, notamment sur la configuration DNS, le port forwarding, et la configuration d'un switch manageable, que je n'avais encore jamais pratiquée. Il m'a aussi appris ce qu'implique la construction et le maintien dans la durée d'une infrastructure auto-hébergée, en particulier la bonne configuration de chaque service. Ce fut également ma première expérience avec Proxmox.",
+			en: "This project strengthened my network administration skills, particularly around DNS configuration, port forwarding, and setting up a managed switch, which I had never done before. It also taught me what it takes to build and maintain a self-hosted infrastructure over time, especially making sure each service is configured properly. It was my first experience with Proxmox.",
+			fr: "Ce projet a renforcé mes compétences en administration réseau, notamment la configuration DNS, le port forwarding et la mise en place d'un switch manageable, que je n'avais encore jamais pratiquée. Il m'a aussi appris ce qu'implique la construction et le maintien dans la durée d'une infrastructure auto-hébergée, en particulier la bonne configuration de chaque service. C'était aussi ma première expérience avec Proxmox.",
 		},
 		picture: "",
 		href: "https://github.com/gun8hoot/homelab",
@@ -174,16 +174,16 @@ const PROJECTS: Project[] = [
 			{ en: "Virtualization", fr: "Virtualisation" },
 		],
 		shortDescription: {
-			en: "Containerized infrastructure built with Docker Compose to host a WordPress site, using NGINX (TLS), PHP-FPM and MariaDB.",
-			fr: "Infrastructure conteneurisée avec Docker Compose pour héberger un site WordPress, avec NGINX (TLS), PHP-FPM et MariaDB.",
+			en: "Containerized infrastructure built with Docker Compose to host a WordPress site, using NGINX, PHP-FPM and MariaDB.",
+			fr: "Infrastructure conteneurisée via Docker Compose pour héberger un site WordPress, avec NGINX, PHP-FPM et MariaDB.",
 		},
 		description: {
-			en: "Inception is a solo 42 project where you build a containerized WordPress infrastructure from scratch using Docker Compose, without relying on pre-built Docker images. NGINX is the infrastructure's sole entry point who routes requests to the appropriate internal services without exposing them directly. The infrastructure consists of three containers (NGINX, WordPress/PHP-FPM and MariaDB), each built from its own Dockerfile.",
-			fr: "Inception est un projet solo de 42 où l'on construit de zéro une infrastructure WordPress conteneurisée avec Docker Compose, sans utiliser d'images Docker préfabriquées. NGINX est l'unique point d'entrée de l'infrastructure qui redirige les requêtes vers les bons services internes sans jamais les exposer directement. L'infrastructure comprend trois conteneurs (NGINX, WordPress/PHP-FPM et MariaDB), chacun construit à partir de son propre Dockerfile.",
+			en: "Inception is a solo 42 project where you build a containerized WordPress infrastructure from scratch using Docker Compose, without relying on pre-built Docker images. NGINX is the infrastructure's sole entry point: it routes requests to the appropriate internal services without exposing them directly. The infrastructure consists of three containers (NGINX, WordPress/PHP-FPM and MariaDB), each built from its own Dockerfile.",
+			fr: "Inception est un projet solo de 42 où l'on construit de zéro une infrastructure WordPress conteneurisée avec Docker Compose, sans utiliser d'images Docker préfabriquées. NGINX est l'unique point d'entrée de l'infrastructure : il redirige les requêtes vers les bons services internes sans jamais les exposer directement. L'infrastructure comprend trois conteneurs (NGINX, WordPress/PHP-FPM et MariaDB), chacun construit à partir de son propre Dockerfile.",
 		},
 		learned: {
-			en: "This project gave me a deep understanding of Docker: building images from scratch with Dockerfiles, managing named volumes for data persistence, and setting up container networking. I also learned to configure services I didn't necessarily know in detail beforehand, such as NGINX (including TLS setup), MariaDB, and PHP-FPM, and to get them communicating with each other in a multi-container architecture.",
-			fr: "Ce projet m'a permis de comprendre en profondeur le fonctionnement de Docker : la construction d'images depuis zéro avec des Dockerfiles, la gestion des volumes nommés pour la persistance des données, ainsi que la mise en réseau de conteneurs. J'ai également appris à configurer moi-même des services que je ne connaissais pas forcément en détail, comme NGINX (avec la gestion du TLS), MariaDB ou encore PHP-FPM, et à les faire communiquer entre eux dans une architecture multi-conteneurs.",
+			en: "This project gave me a deep understanding of Docker: building images from scratch with Dockerfiles, managing named volumes for data persistence, and setting up container networking. I also learned to configure services I didn't know in detail beforehand, such as NGINX (including TLS setup), MariaDB, and PHP-FPM, and to get them communicating with each other in a multi-container architecture.",
+			fr: "Ce projet m'a fait comprendre Docker en profondeur : la construction d'images depuis zéro avec des Dockerfiles, la gestion des volumes nommés pour la persistance des données, ainsi que la mise en réseau de conteneurs. J'ai également appris à configurer moi-même des services que je ne connaissais pas en détail, comme NGINX (avec la gestion du TLS), MariaDB ou encore PHP-FPM, et à les faire communiquer entre eux dans une architecture multi-conteneurs.",
 		},
 		picture: "",
 		href: "https://github.com/Gun8hoot/42-Common-Core/tree/main/inception",
@@ -205,8 +205,8 @@ const PROJECTS: Project[] = [
 			fr: "ft_transcendence est le projet de groupe final du tronc commun de 42. Le sujet laissant une grande liberté, nous avons choisi de réaliser un jeu similaire à slither.io, avec un design rétro inspiré de Windows 98. Pour faire fonctionner le jeu, notre infrastructure comprend : un reverse proxy (NGINX) qui redirige les requêtes vers les bons conteneurs et sert les différents éléments du frontend ; une base de données NoSQL (MongoDB) qui stocke les identifiants, mots de passe et scores des utilisateurs ; une API répartie en plusieurs microservices ; un service nommé Anubis qui protège l'infrastructure contre les bots et les IA ; et un conteneur hébergeant le serveur de jeu, qui gère l'état de la partie en cours.",
 		},
 		learned: {
-			en: "This project marked my first real experience with web development. I designed and built the infrastructure and backend, including the API and gateway, which required structuring the backend into reliable, communicating components.",
-			fr: "Ce projet a marqué ma première véritable expérience du développement web. J'ai conçu et construit l'infrastructure et le backend, dont l'API et la gateway, ce qui a demandé de structurer le backend en composants fiables et communicants.",
+			en: "This project marked my first real experience with web development. I designed and built the infrastructure and backend, including the API and the gateway, and had to get the different services communicating reliably.",
+			fr: "Ce projet a marqué ma première véritable expérience du développement web. J'ai conçu et construit l'infrastructure et le backend, dont l'API et la gateway, et j'ai dû faire communiquer les différents services de façon fiable.",
 		},
 		picture: transcendencePreview,
 		href: "https://github.com/banne227/ft_transcendence/",
@@ -227,8 +227,8 @@ const PROJECTS: Project[] = [
 			fr: "cub3D est un projet du tronc commun de 42, dans lequel nous avons développé en C un moteur de rendu en raycasting capable de générer en temps réel une vue 3D à la première personne. Le programme permet d'explorer un labyrinthe défini dans un fichier de scène au format .cub, qui décrit la disposition des murs, les textures selon leur orientation (nord, sud, est, ouest) ainsi que les couleurs du sol et du plafond.",
 		},
 		learned: {
-			en: "I implemented the complete map file parsing, door handling, a minimap with a field-of-view ray, and the weapon system. Achieving smooth performance also required focused optimization work.",
-			fr: "J'ai implémenté l'intégralité du parsing du fichier de carte, la gestion des portes, une minimap avec un rayon de champ de vision, ainsi que le système d'arme. Obtenir une performance fluide a également demandé un travail d'optimisation ciblé.",
+			en: "I implemented the complete map file parsing, door handling, a minimap with a field-of-view ray, and the weapon system. Keeping the game smooth also took optimization work.",
+			fr: "J'ai implémenté l'intégralité du parsing du fichier de carte, la gestion des portes, une minimap avec un rayon de champ de vision, ainsi que le système d'arme. Garder le jeu fluide a aussi demandé un travail d'optimisation.",
 		},
 		picture: cube3dPreview,
 		href: "https://github.com/Gun8hoot/Cube3D",
@@ -250,7 +250,7 @@ const PROJECTS: Project[] = [
 		},
 		learned: {
 			en: "This project gave me a solid understanding of how a shell like Bash works internally: reading input, processing it, and executing it. I also learned to use Unix pipes through the pipe() system call wrapper in C. The project represented commands using an AST (abstract syntax tree), which was my first practical exposure to binary trees.",
-			fr: "Ce projet m'a donné une solide compréhension du fonctionnement interne d'un shell comme Bash : la lecture de l'entrée, son traitement, puis son exécution. J'ai aussi appris à utiliser les pipes Unix via le wrapper d'appel système pipe() en C. Le projet représentait les commandes à l'aide d'un AST (arbre syntaxique abstrait), ce qui a constitué ma première exposition pratique aux arbres binaires.",
+			fr: "Ce projet m'a donné une solide compréhension du fonctionnement interne d'un shell comme Bash : la lecture de l'entrée, son traitement, puis son exécution. J'ai aussi appris à utiliser les pipes Unix via le wrapper d'appel système pipe() en C. Le projet représentait les commandes à l'aide d'un AST (arbre syntaxique abstrait) : c'était la première fois que je manipulais des arbres binaires.",
 		},
 		picture: minishellPreview,
 		href: "https://github.com/thlibers/minishell",
@@ -271,8 +271,8 @@ const PROJECTS: Project[] = [
 			fr: "PyFTPAnon est un outil Python qui scanne un serveur FTP pour détecter si l'accès anonyme y est activé, une mauvaise configuration qui laisse n'importe qui se connecter avec l'identifiant anonymous:anonymous et accéder librement aux fichiers hébergés.",
 		},
 		learned: {
-			en: "This project introduced me to the fundamentals of the FTP protocol, including client-server file access. It was also my introduction to Python.",
-			fr: "Ce projet m'a initié aux fondamentaux du protocole FTP, notamment l'accès aux fichiers entre client et serveur. Ce fut aussi mon introduction à Python.",
+			en: "This project introduced me to the fundamentals of the FTP protocol, including client-server file access. It was also my first time using Python.",
+			fr: "Ce projet m'a initié aux fondamentaux du protocole FTP, notamment l'accès aux fichiers entre client et serveur. J'y ai aussi découvert Python.",
 		},
 		picture: "",
 		href: "https://github.com/Gun8hoot/PyFTPAnon",
@@ -293,8 +293,8 @@ const PROJECTS: Project[] = [
 			fr: "WWipp est un outil éducatif en C qui reproduit le comportement d'un wiper, un type de malware qui rend le contenu des fichiers irrécupérable. Il parcourt récursivement les fichiers et dossiers passés en argument et les efface grâce à l'algorithme de Gutmann (35 passes de réécriture), en répartissant le travail sur plusieurs threads pour effacer plusieurs fichiers en parallèle.",
 		},
 		learned: {
-			en: "This project gave me a clear understanding of how Linux manages files on disk, and why deletion alone does not erase file content. Writing it in C also helped me further develop my C skills.",
-			fr: "Ce projet m'a donné une compréhension claire de la gestion des fichiers sur disque par Linux, et de pourquoi la suppression seule n'efface pas le contenu d'un fichier. L'écrire en C m'a aussi permis de continuer à développer mes compétences en C.",
+			en: "This project gave me a clear understanding of how Linux manages files on disk, and why deletion alone does not erase file content. It was also good C practice.",
+			fr: "Ce projet m'a donné une compréhension claire de la façon dont Linux gère les fichiers sur le disque, et de pourquoi la suppression seule n'efface pas le contenu d'un fichier. C'était aussi un bon exercice de C.",
 		},
 		picture: "",
 		href: "https://github.com/Gun8hoot/WWipp",
@@ -307,16 +307,16 @@ const PROJECTS: Project[] = [
 			{ en: "Systems programming", fr: "Programmation système" },
 		],
 		shortDescription: {
-			en: "Multi-client IRC server written in C++98, using poll for I/O multiplexing, with channel management, messaging and channel modes.",
-			fr: "Serveur IRC multi-clients en C++98, basé sur poll pour le multiplexage, avec gestion des salons, des messages et des modes de canal.",
+			en: "Multi-client IRC server written in C++98, handled in a single thread via an I/O multiplexer, with channel management, messaging and channel modes.",
+			fr: "Serveur IRC multi-clients en C++98, géré en un seul thread via un multiplexeur d'entrées/sorties, avec gestion des salons, des messages et des modes de canal.",
 		},
 		description: {
 			en: "ft_irc is a 42 common core group project in which we built an IRC server in C++98, without spawning additional processes or threads to distribute the load: all connection handling relies on I/O multiplexing via poll. The server allows multiple users to connect simultaneously and supports authentication, channel creation and management (with channel modes), as well as private and channel messaging.",
 			fr: "ft_irc est un projet de groupe du tronc commun de 42, dans lequel nous avons construit un serveur IRC en C++98, sans créer de processus ou de thread supplémentaire pour répartir la charge : toute la gestion des connexions repose sur un multiplexage d'entrées/sorties via poll. Le serveur permet à plusieurs utilisateurs de se connecter simultanément et prend en charge l'authentification, la création et la gestion de salons (avec leurs modes), ainsi que l'échange de messages privés et de canal.",
 		},
 		learned: {
-			en: "This project gave me a solid understanding of the IRC protocol, from client identification to channel and message handling. It also deepened my knowledge of Unix sockets, as the server manages multiple client connections simultaneously.",
-			fr: "Ce projet m'a donné une solide compréhension du protocole IRC, de l'identification des clients à la gestion des salons et des messages. Il a aussi approfondi mes connaissances des sockets Unix, le serveur gérant plusieurs connexions clientes simultanément.",
+			en: "This project taught me the IRC protocol end to end, from client identification to channel and message handling. It also deepened my knowledge of Unix sockets, as the server manages multiple client connections simultaneously.",
+			fr: "Ce projet m'a appris le protocole IRC de bout en bout, de l'identification des clients à la gestion des salons et des messages. Il a aussi approfondi mes connaissances des sockets Unix, le serveur gérant plusieurs connexions clientes simultanément.",
 		},
 		picture: "",
 		href: "https://github.com/thlibers/irc",
@@ -329,12 +329,12 @@ const PROJECTS: Project[] = [
 			{ en: "DevOps", fr: "DevOps" },
 		],
 		shortDescription: {
-			en: "The terminal-themed website you are currently on, built with React and served with Bun.",
-			fr: "Le site au thème terminal sur lequel vous êtes, construit avec React et servi avec Bun.",
+			en: "The terminal-themed site you're on right now, built with React and served with Bun.",
+			fr: "Le site au thème terminal que vous consultez en ce moment, construit avec React et servi avec Bun.",
 		},
 		description: {
-			en: "This is the site you're currently on. The frontend is built with React and served directly by Bun, while the contact form talks to a separately deployed Express API. For the design, I wanted a look reminiscent of text-based interfaces (TUIs), blended with Markdown file formatting. The colors come from the Kanagawa Dragon palette, one I'm particularly fond of. To make the site more accessible, hoverable/tappable cards explain technical and software concepts when you hover or tap on underlined words.",
-			fr: "Il s'agit du site sur lequel vous vous trouvez actuellement. Le frontend est développé en React et servi directement par Bun, tandis que le formulaire de contact communique avec une API Express déployée séparément. Pour le design, je voulais un rendu rappelant les interfaces en mode texte (TUI), mélangé au formatage d'un fichier Markdown. Les couleurs utilisées s'inspirent de la palette Kanagawa Dragon, une palette que j'apprécie particulièrement. Pour rendre le site plus accessible, des cartes explicatives présentant les notions techniques, logicielles, etc. s'affichent au survol de la souris ou au tap sur les mots soulignés.",
+			en: "This is the site you're currently on. The frontend is built with React and served directly by Bun, while the contact form talks to a separately deployed Express API. For the design, I wanted a look reminiscent of text-based interfaces (TUIs), blended with Markdown file formatting. The colors come from the Kanagawa Dragon palette, one I'm particularly fond of. To make the site more accessible, technical and software terms are underlined, and each one opens an explanatory card on hover or tap.",
+			fr: "C'est le site sur lequel vous vous trouvez actuellement. Le frontend est développé en React et servi directement par Bun, tandis que le formulaire de contact communique avec une API Express déployée séparément. Pour le design, je voulais un rendu rappelant les interfaces en mode texte (TUI), mélangé au formatage d'un fichier Markdown. Les couleurs s'inspirent de la palette Kanagawa Dragon, que j'apprécie particulièrement. Pour rendre le site plus accessible, les termes techniques et logiciels sont soulignés : au survol ou au tap, chacun ouvre une carte explicative.",
 		},
 		learned: {
 			en: "This was my first experience managing and securing a production server, including a complete DNS setup with Cloudflare and a real-world NGINX configuration. The frontend was built with AI assistance, as web development is not my primary field.",
@@ -362,7 +362,7 @@ const HACKATHONS: Hackathon[] = [
 		link: "https://github.com/liliane0128/PassOn_Dinum",
 		description: {
 			en: "This project was part of a hackathon organized by 42 and DINUM, the French government's digital agency: our team built PassOn, an assistant that helps a civil servant leaving a job hand their work over properly. It reads through someone's documents and files and uses AI to turn them into a clear, structured handover sheet, which the employee can check and their manager can still correct, all inside the government's own office tools, so nothing leaves their existing account. I built the infrastructure and the backend.",
-			fr: "Ce projet faisait partie d'un hackathon organisé par 42 et la DINUM, l'agence numérique de l'État : notre équipe y a construit PassOn, un assistant qui aide un agent qui quitte son poste à bien transmettre son travail. Il lit les documents et fichiers de la personne puis utilise l'IA pour les transformer en une fiche de passation claire et structurée, que l'agent peut vérifier et que son manager peut encore corriger, le tout dans les outils bureautiques de l'État, sans que rien ne sorte de son compte existant. J'ai réalisé l'infrastructure et le backend.",
+			fr: "Ce projet faisait partie d'un hackathon organisé par 42 et la DINUM, l'agence numérique de l'État : notre équipe y a construit PassOn, un assistant qui aide un agent à bien transmettre son travail quand il quitte son poste. Il lit les documents et fichiers de la personne puis utilise l'IA pour les transformer en une fiche de passation claire et structurée, que l'agent peut vérifier et que son manager peut encore corriger, le tout dans les outils bureautiques de l'État, sans que rien ne sorte de son compte existant. J'ai réalisé l'infrastructure et le backend.",
 		},
 		learned: {
 			en: "Building the backend for this project gave me practical experience with the Django framework, structuring routes, data and logic under the time constraints of a hackathon.",
@@ -526,20 +526,6 @@ export function Portfolio({ lang, animated = false }: { lang: Lang; animated?: b
 							</li>
 						),
 					)}
-				</ul>
-
-				<h2 className="section_title">{t.titles.skills}</h2>
-				<ul className="skills">
-					{SKILLS.map(({ label, items }) => (
-						<li className="skill_row" key={label.en}>
-							<span className="skill_group">{label[lang]}</span>
-							<ul className="skill_items">
-								{items.map((item) => (
-									<li key={item}><Term name={item}>{item}</Term></li>
-								))}
-							</ul>
-						</li>
-					))}
 				</ul>
 
 				<h2 className="section_title">{t.titles.projects}</h2>

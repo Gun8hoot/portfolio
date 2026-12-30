@@ -1,17 +1,15 @@
 # === Import bun image ===
-FROM --platform=amd64 oven/bun:1.4-slim
+FROM oven/bun:1.4-slim
 
 # === COPY EVERY FRONTEND FILE ===
-RUN mkdir -p /var/www/frontend
-COPY . /var/www/frontend/
-RUN chown -R bun:bun /var/www/frontend
-
-# === CHANGE CURRENT WORKING DIRECTORY AND USER ===
-WORKDIR /var/www/frontend
-USER bun
+RUN mkdir -p /srv/app
+WORKDIR /srv/app
 
 # === INSTALL EVERY DEPENDENCY ===
+COPY package.json .
 RUN bun i
+
+COPY . .
 
 # === MARK PORT 9000 AS EXPOSED ===
 EXPOSE 9000

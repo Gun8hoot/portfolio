@@ -10,7 +10,7 @@ A personal portfolio for Nathan "Gun8hoot" Clavel, a cybersecurity-focused stude
 
 | | |
 |---|---|
-| **Live site** | `clavel.sh` (served at `gun8hoot.me`) |
+| **Live site** | `gun8hoot.me`) |
 | **Repo contents** | Frontend only: React + TypeScript, served by Bun (`Bun.serve`, no separate bundler in dev) |
 | **Styling** | Plain CSS, dark Kanagawa-inspired palette, Monaspace Argon fonts |
 | **Language** | French (default) and English, toggled and remembered |

@@ -243,10 +243,6 @@ export function ContactForm({ ui, lang }: { ui: UIText; lang: Lang }) {
 				/>
 			</label>
 
-			<p className="contact_note">
-				<span className="contact_star" aria-hidden="true">*</span> {ui.e2ee}
-			</p>
-
 			{/* Cloudflare Turnstile draws itself here (fixed height: the form must not jump when it loads) */}
 			<div ref={widgetRef} className="contact_turnstile" />
 			{widgetBlocked && <p className="contact_status contact_status--err">{ui.captchaUnavailable}</p>}

@@ -17,6 +17,11 @@ export const GLOSSARY: Record<string, Entry> = {
 		en: "Extension of C with classes, templates and a large standard library, used where performance matters, like games and browsers.",
 		fr: "Extension du C avec classes, templates et une grande bibliothèque standard, utilisée là où la performance compte, comme les jeux et les navigateurs.",
 	},
+	"C++98": {
+		url: "https://en.cppreference.com/w/cpp/98",
+		en: "The C++ standard as published in 1998; 42 requires it so students learn the core of the language without the conveniences added since.",
+		fr: "La norme C++ telle que publiée en 1998 ; 42 l'impose pour que les étudiants apprennent le cœur du langage, sans les facilités ajoutées depuis.",
+	},
 	"JS": {
 		aliases: ["JavaScript"],
 		url: "https://developer.mozilla.org/docs/Web/JavaScript",
@@ -30,6 +35,7 @@ export const GLOSSARY: Record<string, Entry> = {
 		fr: "JavaScript avec des types statiques, traduit en JavaScript classique avant son exécution.",
 	},
 	"Shell": {
+		aliases: ["shell", "shells"],
 		url: "https://www.gnu.org/software/bash/",
 		en: "Command-line interpreters like bash and sh, and the scripts written for them to automate tasks.",
 		fr: "Interpréteurs de commandes comme bash et sh, et les scripts écrits pour automatiser des tâches.",
@@ -136,8 +142,8 @@ export const GLOSSARY: Record<string, Entry> = {
 	},
 	"DNS": {
 		url: "https://www.rfc-editor.org/rfc/rfc1035",
-		en: "System that translates domain names into IP addresses.",
-		fr: "Système qui traduit les noms de domaine en adresses IP.",
+		en: "The internet's address book: it translates the domain names you type into the IP addresses machines actually use.",
+		fr: "L'annuaire d'Internet : il traduit les noms de domaine que vous saisissez en adresses IP, celles qu'utilisent réellement les machines.",
 	},
 	"IP": {
 		url: "https://www.rfc-editor.org/rfc/rfc791",
@@ -164,6 +170,16 @@ export const GLOSSARY: Record<string, Entry> = {
 		url: "https://www.microsoft.com/windows",
 		en: "Microsoft's operating system, the dominant desktop platform.",
 		fr: "Système d'exploitation de Microsoft, la plateforme de bureau dominante.",
+	},
+	"MS-DOS": {
+		url: "https://en.wikipedia.org/wiki/MS-DOS",
+		en: "Microsoft Disk Operating System: the command-line operating system PCs ran before Windows; its text-only interface is the look retro themes imitate.",
+		fr: "Microsoft Disk Operating System : le système d'exploitation en ligne de commande des PC d'avant Windows ; son interface purement textuelle est celle qu'imitent les thèmes rétro.",
+	},
+	"Windows 98": {
+		url: "https://en.wikipedia.org/wiki/Windows_98",
+		en: "Consumer version of Windows released in 1998, known for its gray beveled windows and teal desktop; a classic reference for retro designs.",
+		fr: "Version grand public de Windows sortie en 1998, connue pour ses fenêtres grises aux bords en relief et son bureau turquoise ; une référence classique des designs rétro.",
 	},
 
 	// words used in the text of the page
@@ -202,8 +218,8 @@ export const GLOSSARY: Record<string, Entry> = {
 	},
 	"LZ4": {
 		url: "https://lz4.org",
-		en: "Very fast lossless compression algorithm: it favors speed over compression ratio and decompresses extremely quickly.",
-		fr: "Algorithme de compression sans perte très rapide : il privilégie la vitesse au taux de compression et décompresse extrêmement vite.",
+		en: "Lossless compression algorithm that favors speed over compression ratio: compression is fast, decompression even faster.",
+		fr: "Algorithme de compression sans perte qui privilégie la vitesse au taux de compression : la compression est rapide, la décompression encore plus.",
 	},
 	"AES-256": {
 		url: "https://en.wikipedia.org/wiki/Advanced_Encryption_Standard",
@@ -213,8 +229,8 @@ export const GLOSSARY: Record<string, Entry> = {
 	"runtime crypter": {
 		aliases: ["crypter runtime"],
 		url: "https://www.malwarebytes.com/blog/news/2015/12/malware-crypters-the-deceptive-first-layer",
-		en: "A runtime crypter is a tool that protects executed code by encrypting it to prevent static analysis and unauthorized access. The decryption and decompression happen in memory while the program is running.",
-		fr: "Un crypter runtime est un outil qui protège le code exécuté en le chiffrant afin d'empêcher l'analyse statique et l'accès non autorisé. Le déchiffrement et la décompression du runtime crypter se font pendant l'exécution du programme, en mémoire.",
+		en: "A runtime crypter encrypts a program to prevent static analysis; the decryption and decompression happen in memory while the program is running.",
+		fr: "Un crypter runtime chiffre un programme pour empêcher l'analyse statique ; le déchiffrement et la décompression se font en mémoire, pendant l'exécution du programme.",
 	},
 	"Low-level development": {
 		aliases: ["développement bas niveau", "low-level development"],
@@ -225,7 +241,7 @@ export const GLOSSARY: Record<string, Entry> = {
 	"reverse engineering": {
 		aliases: ["rétro-ingénierie", "Reverse engineering"],
 		url: "https://www.geeksforgeeks.org/software-engineering/software-engineering-reverse-engineering",
-		en: "Software reverse engineering is the process of analyzing compiled software to deduce its original design and functionality.",
+		en: "Reverse engineering is the process of analyzing compiled software to deduce its original design and functionality.",
 		fr: "La rétro-ingénierie est le processus d'analyse d'un logiciel compilé pour en déduire la conception et le fonctionnement d'origine.",
 	},
 	"ELF": {
@@ -235,8 +251,8 @@ export const GLOSSARY: Record<string, Entry> = {
 	},
 	"wiper": {
 		url: "https://www.crowdstrike.com/en-us/cybersecurity-101/malware/wiper-attack/",
-		en: "A wiper is malicious software designed to delete or destroy data on a system, rendering it inaccessible or unrecoverable.",
-		fr: "Un wiper est un logiciel malveillant conçu pour effacer ou détruire les données sur un système, les rendant inaccessibles ou irrécupérables.",
+		en: "A wiper is malicious software designed to delete or destroy data on a system so it cannot be recovered.",
+		fr: "Un wiper est un logiciel malveillant conçu pour effacer ou détruire les données d'un système, de sorte qu'elles ne puissent plus être récupérées.",
 	},
 	"malware": {
 		aliases: ["malwares", "Malware", "Malwares"],
@@ -247,16 +263,16 @@ export const GLOSSARY: Record<string, Entry> = {
 	"Penetration testing": {
 		aliases: ["pentest", "pentesting", "Pentesting"],
 		url: "https://www.ibm.com/think/topics/penetration-testing",
-		en: "Penetration testing is a systematic process of identifying and exploiting vulnerabilities in a system to assess its security posture.",
-		fr: "Le pentest est un processus systématique d'identification et d'exploitation de faiblesses dans un système pour évaluer son état de sécurité.",
+		en: "A penetration test is an authorized attack on a system: you look for weaknesses, exploit them and see what a real attacker could reach.",
+		fr: "Le pentest est une attaque autorisée contre un système : on y cherche des faiblesses, on les exploite et on voit jusqu'où un attaquant pourrait aller.",
 	},
 	"Bash": {
 		url: "https://www.gnu.org/software/bash/",
-		en: "Bash is a powerful shell scripting language used on Unix-based systems for both interactive command execution and automation tasks.", // TO CHANGE
-		fr: "Bash est un langage de script shell puissant, utilisé sur les systèmes Unix aussi bien pour l'exécution interactive de commandes que pour l'automatisation de tâches.",
+		en: "Bourne Again Shell: the default command interpreter on most Linux systems, used both to type commands interactively and to write automation scripts.",
+		fr: "Bourne Again Shell : l'interpréteur de commandes par défaut de la plupart des systèmes Linux, utilisé aussi bien pour taper des commandes de façon interactive que pour écrire des scripts d'automatisation.",
 	},
 	"TUI": {
-		aliases: ["interface utilisateur en mode texte (TUI)", "text user interface (TUI)"],
+		aliases: ["interface utilisateur en mode texte (TUI)", "interfaces en mode texte (TUI)", "text user interface (TUI)", "TUIs"],
 		url: "https://en.wikipedia.org/wiki/Text-based_user_interface",
 		en: "An interactive interface drawn in a terminal with text characters instead of graphics.",
 		fr: "Une interface interactive dessinée dans un terminal avec des caractères plutôt que des graphiques.",
@@ -290,13 +306,13 @@ export const GLOSSARY: Record<string, Entry> = {
 	"accès anonyme": {
 		aliases: ["anonymous access"],
 		url: "https://en.wikipedia.org/wiki/File_Transfer_Protocol#Anonymous_FTP",
-		en: "On many FTP servers, an option can be enabled to allow or disallow logging in to the \"anonymous\" account, giving access to the files present on the server without needing to create a guest account yourself.",
-		fr: "Sur de nombreux serveurs FTP, il est possible d'activer une option qui autorise ou non la connexion au compte « anonymous », donnant accès aux fichiers présents sur le serveur sans qu'il soit nécessaire de créer soi-même un compte invité.",
+		en: "On many FTP servers, an option can allow or disallow logging in to the \"anonymous\" account, giving access to the files on the server without needing a guest account.",
+		fr: "Sur de nombreux serveurs FTP, une option peut autoriser ou non la connexion au compte « anonymous », donnant accès aux fichiers présents sur le serveur sans avoir à créer de compte invité.",
 	},
 	"IRC": {
 		url: "https://www.rfc-editor.org/rfc/rfc2812",
-		en: "Internet Relay Chat: a text chat protocol where clients join channels hosted on servers.",
-		fr: "Internet Relay Chat : un protocole de discussion textuelle où les clients rejoignent des salons hébergés sur des serveurs.",
+		en: "Internet Relay Chat: a text chat protocol where clients connect to a server and join channels to exchange public or private messages. A server is typically run in a single thread, watching every client connection with a multiplexer.",
+		fr: "Internet Relay Chat : un protocole de discussion textuelle où les clients se connectent à un serveur et rejoignent des salons pour échanger des messages publics ou privés. Un serveur est généralement géré en un seul thread, qui surveille toutes les connexions clientes avec un multiplexeur.",
 	},
 	"raycasting": {
 		url: "https://en.wikipedia.org/wiki/Ray_casting",
@@ -397,8 +413,8 @@ export const GLOSSARY: Record<string, Entry> = {
 	},
 	"Bellingcat": {
 		url: "https://www.bellingcat.com",
-		en: "Independent international collective of researchers and investigators that relies on OSINT (open-source intelligence) to verify and document events. It became widely known for its investigations into the Skripal poisoning (2018), where it identified the suspects, the downing of flight MH17 (2014), by tracing the missile system used, and the poisoning of Alexei Navalny (2020).",
-		fr: "Collectif international indépendant de chercheurs et d'enquêteurs qui s'appuie sur l'OSINT (renseignement d'origine sources ouvertes) pour vérifier et documenter des événements. Il s'est fait connaître notamment par ses enquêtes sur l'affaire Skripal (2018), en identifiant les suspects, sur la destruction du vol MH17 (2014), en retraçant le système de missiles utilisé, et sur l'empoisonnement d'Alexeï Navalny (2020).",
+		en: "Independent international collective of researchers and investigators that relies on OSINT (open-source intelligence) to verify and document events. It became widely known for its investigations into the Skripal poisoning (2018), where it identified the suspects; the downing of flight MH17 (2014), which it traced back to the missile system used; and the poisoning of Alexei Navalny (2020).",
+		fr: "Collectif international indépendant de chercheurs et d'enquêteurs qui s'appuie sur l'OSINT (renseignement d'origine sources ouvertes) pour vérifier et documenter des événements. Il s'est fait connaître notamment par ses enquêtes sur l'affaire Skripal (2018), où il a identifié les suspects ; sur la destruction du vol MH17 (2014), qu'il a fait remonter jusqu'au système de missiles utilisé ; et sur l'empoisonnement d'Alexeï Navalny (2020).",
 	},
 	"SOC": {
 		url: "https://en.wikipedia.org/wiki/Security_operations_center",
@@ -503,7 +519,7 @@ export const GLOSSARY: Record<string, Entry> = {
 		fr: "Appel système qui attend que l'un de nombreux sockets ou fichiers soit prêt à être lu ou écrit, pour qu'un seul processus puisse servir de nombreux clients.",
 	},
 	"I/O multiplexing": {
-		aliases: ["multiplexage d'entrées/sorties", "multiplexage"],
+		aliases: ["multiplexage d'entrées/sorties", "multiplexage", "I/O multiplexer", "multiplexeur"],
 		url: "https://beej.us/guide/bgnet/html/#poll",
 		en: "Watching many connections from a single process and reacting to whichever one is ready, instead of dedicating a thread or process to each client.",
 		fr: "Surveiller de nombreuses connexions depuis un seul processus et réagir à celle qui est prête, plutôt que de dédier un thread ou un processus à chaque client.",
@@ -540,5 +556,23 @@ export const GLOSSARY: Record<string, Entry> = {
 		url: "https://en.wikipedia.org/wiki/API",
 		en: "Application Programming Interface: the set of requests a program accepts so that other programs can use it, for example a website asking its server for data.",
 		fr: "Application Programming Interface : l'ensemble des requêtes qu'un programme accepte pour que d'autres programmes puissent l'utiliser, par exemple un site web qui demande des données à son serveur.",
+	},
+	"AI": {
+		aliases: ["AIs", "IA", "IAs", "artificial intelligence", "intelligence artificielle"],
+		url: "https://en.wikipedia.org/wiki/Artificial_intelligence",
+		en: "Artificial intelligence: computer systems trained on data to perform tasks that normally require human intelligence, like writing text or recognizing images.",
+		fr: "Intelligence artificielle : des systèmes informatiques entraînés sur des données pour réaliser des tâches qui demandent normalement l'intelligence humaine, comme rédiger un texte ou reconnaître des images.",
+	},
+	"gateway": {
+		aliases: ["gateways", "API gateway"],
+		url: "https://en.wikipedia.org/wiki/API_gateway",
+		en: "The single front door of an API: it receives all client requests and routes each one to the right internal service.",
+		fr: "La porte d'entrée unique d'une API : elle reçoit toutes les requêtes des clients et achemine chacune vers le bon service interne.",
+	},
+	"hackathon": {
+		aliases: ["hackathons"],
+		url: "https://en.wikipedia.org/wiki/Hackathon",
+		en: "Intensive event, usually a few days long, where teams build a working prototype around a theme, from the first idea to the demo.",
+		fr: "Événement intensif, généralement de quelques jours, où des équipes construisent un prototype fonctionnel autour d'un thème, de la première idée à la démonstration.",
 	},
 };

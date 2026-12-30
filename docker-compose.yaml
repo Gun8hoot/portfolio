@@ -1,0 +1,13 @@
+
+services:
+  portfolio:
+    container_name: infra_portfolio
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    networks:
+      - proxy
+    environment:
+      - BUN_PUBLIC_TURNSTILE_SITE_KEY=${TURNSITE_KEY}
+      - BUN_PUBLIC_DISABLE_BOOT=${DISABLE_BOOT_ANIM}
+    restart: on-failure

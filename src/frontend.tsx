@@ -34,10 +34,20 @@ const fontsReady: Promise<unknown> = Promise.race([
 ]);
 
 // BUN_PUBLIC_DISABLE_BOOT=true removes the whole intro (power-on screen, boot, page entrance)
-// along with the intro switch and its mention in the tutorial. It must be read as the literal
-// `process.env.BUN_PUBLIC_DISABLE_BOOT` so Bun can inline it.
+// along with the intro switch and its mention in the tutorial. Bun only writes it into the
+// page when it loads bunfig.toml ([serve.static] env = "BUN_PUBLIC_*"), which needs two
+// things: bunfig.toml copied into the image (see .dockerignore) and the literal
+// `process.env.BUN_PUBLIC_DISABLE_BOOT` below. When it is not inlined the browser has no
+// `process` global — the try/catch turns that into an empty string (intro kept) instead of
+// a crashed page, exactly like ContactForm.tsx does for the Turnstile key.
 const BOOT_DISABLED = ["1", "true", "yes", "on"].includes(
-	(process.env.BUN_PUBLIC_DISABLE_BOOT ?? "").trim().toLowerCase(),
+	(() => {
+		try {
+			return process.env.BUN_PUBLIC_DISABLE_BOOT ?? "";
+		} catch {
+			return "";
+		}
+	})().trim().toLowerCase(),
 );
 
 type Stage = "off" | "booting" | "on";

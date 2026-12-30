@@ -16,8 +16,8 @@ COPY . .
 RUN chown -R bun:bun /srv/app
 USER bun
 
-# === MARK PORT 9000 AS EXPOSED ===
-EXPOSE 9000
+# === MARK PORT 3000 AS EXPOSED (bun serve() default; nginx proxies to portfolio:3000) ===
+EXPOSE 3000
 
 # === RUN THE WEB SERVER ===
 CMD ["bun", "run", "start"]
